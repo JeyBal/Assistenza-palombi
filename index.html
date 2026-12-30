@@ -38,6 +38,20 @@
         border: none !important;
         padding: 0 !important;
         max-width: 100% !important;
+        border-radius: 0 !important;
+      }
+      .print-avoid-break {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .print-photo-img {
+        height: auto !important;
+        max-height: 240px !important;
+        object-fit: contain !important;
+      }
+      table, tr, figure {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
     }
   </style>
@@ -1416,19 +1430,132 @@
       const r = db.reports.find(x => x.id === id);
       if (!r) return;
       const t = calcReportTotals(r);
+
+      const statusBadge = {
+        'Chiuso': 'bg-emerald-100 text-emerald-800',
+        'In corso': 'bg-amber-100 text-amber-800',
+        'Da fare': 'bg-slate-200 text-slate-800'
+      };
+
+      const ricambiRows = (r.ricambi || []).map(item => {
+        const qty = Number(item.qty) || 0;
+        const prezzo = Number(item.prezzo) || 0;
+        return `
+          <tr>
+            <td class="border border-slate-200 px-3 py-2 text-slate-800">${escapeSvg(item.nome || 'Ricambio')}</td>
+            <td class="border border-slate-200 px-3 py-2 text-center font-mono">${qty}</td>
+            <td class="border border-slate-200 px-3 py-2 text-right font-mono">${formatEuro(prezzo)}</td>
+            <td class="border border-slate-200 px-3 py-2 text-right font-mono font-semibold">${formatEuro(qty * prezzo)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const photosHtml = (r.foto && r.foto.length)
+        ? `<div class="space-y-2 print-avoid-break">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Foto intervento (${r.foto.length})</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${r.foto.map((src, i) => `
+                <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-900 print-avoid-break">
+                  <img src="${src}" alt="Foto intervento ${i + 1}" class="w-full h-48 object-cover print-photo-img bg-white" />
+                </figure>
+              `).join('')}
+            </div>
+          </div>`
+        : `<div class="text-xs text-slate-400 italic py-3 px-4 border border-dashed border-slate-200 rounded-xl print-avoid-break">Nessuna foto allegata.</div>`;
+
+      const clientContacts = [r.clienteIndirizzo, r.clienteTel, r.clienteEmail].filter(Boolean).join(' • ');
+
       document.getElementById('print-area').innerHTML = `
-        <div class="flex justify-between border-b pb-4">
-          <div><h2 class="text-xl font-extrabold">${db.settings.company}</h2><p class="text-xs text-slate-500">${db.settings.companyInfo}</p></div>
-          <div class="text-right text-xs"><div class="font-mono font-bold text-blue-700">${r.numero}</div><div>${formatDateIT(r.data)} • ${r.tecnico}</div></div>
+        <div class="flex flex-wrap justify-between items-start gap-4 border-b border-slate-200 pb-4 print-avoid-break">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-lg bg-blue-600 text-white">${escapeSvg(r.numero || 'INT')}</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${statusBadge[r.stato] || 'bg-slate-100 text-slate-700'}">${escapeSvg(r.stato || 'In corso')}</span>
+            </div>
+            <h2 class="text-xl font-extrabold text-slate-900">${escapeSvg(db.settings?.company || 'Assistenza Palombi – Stefano Palombi')}</h2>
+            <p class="text-xs text-slate-500">${escapeSvg(db.settings?.companyInfo || '')}</p>
+          </div>
+          <div class="text-right text-xs space-y-0.5">
+            <div class="font-bold text-slate-900">Data: ${formatDateIT(r.data)} ${r.ora ? '• ' + escapeSvg(r.ora) : ''}</div>
+            <div class="text-slate-600">Tecnico: <strong class="text-slate-900">${escapeSvg(r.tecnico || '')}</strong></div>
+            <div class="text-slate-500">Tipo: ${escapeSvg(r.tipo || 'Intervento')}</div>
+          </div>
         </div>
-        <div class="text-xs"><strong>${r.clienteNome}</strong> — ${r.clienteIndirizzo || ''}</div>
-        <div class="text-sm border rounded-xl p-3 whitespace-pre-line">${r.descrizione || ''}</div>
-        <div class="flex justify-between items-end pt-2">
-          <div>${r.firma ? `<img src="${r.firma}" class="h-20 border rounded-lg p-1" />` : ''}</div>
-          <div class="text-right text-base font-extrabold text-blue-700">Totale: ${formatEuro(t.totale)}</div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs print-avoid-break">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <div class="font-bold uppercase text-slate-400 text-[10px]">Cliente &amp; Contatti</div>
+            <div class="font-bold text-sm text-slate-900">${escapeSvg(r.clienteNome || '')}</div>
+            <div>${escapeSvg(r.clienteIndirizzo || 'Indirizzo non indicato')}</div>
+            <div class="text-slate-600">${escapeSvg(r.clienteTel || '')}${r.clienteTel && r.clienteEmail ? ' • ' : ''}${escapeSvg(r.clienteEmail || '')}</div>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+            <div class="font-bold uppercase text-slate-400 text-[10px]">Apparecchiatura</div>
+            <div class="font-bold text-sm text-slate-900">${escapeSvg(r.macchinaCat || '')}${r.macchinaCat && r.macchinaModello ? ' — ' : ''}${escapeSvg(r.macchinaModello || '-')}</div>
+            <div class="font-mono text-slate-700">Matricola (S/N): ${escapeSvg(r.macchinaSn || 'N/D')}</div>
+            <div class="text-slate-500">${escapeSvg(clientContacts ? 'Rif. intervento verificato' : '')}</div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5 print-avoid-break">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Descrizione / Attività svolta</div>
+          <div class="text-sm bg-white border border-slate-200 rounded-xl p-3.5 whitespace-pre-line text-slate-800">${escapeSvg(r.descrizione || 'Nessuna nota.')}</div>
+        </div>
+
+        ${photosHtml}
+
+        <div class="space-y-2 print-avoid-break">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Dettaglio Costi</div>
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700">
+                <th class="border border-slate-200 px-3 py-2 text-left">Voce</th>
+                <th class="border border-slate-200 px-3 py-2 text-center">Qtà / Ore</th>
+                <th class="border border-slate-200 px-3 py-2 text-right">Unitario</th>
+                <th class="border border-slate-200 px-3 py-2 text-right">Importo</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${r.dirittoAttivo ? `
+                <tr>
+                  <td class="border border-slate-200 px-3 py-2 text-slate-800">Diritto di chiamata</td>
+                  <td class="border border-slate-200 px-3 py-2 text-center font-mono">1</td>
+                  <td class="border border-slate-200 px-3 py-2 text-right font-mono">${formatEuro(r.dirittoImporto)}</td>
+                  <td class="border border-slate-200 px-3 py-2 text-right font-mono font-semibold">${formatEuro(r.dirittoImporto)}</td>
+                </tr>
+              ` : ''}
+              <tr>
+                <td class="border border-slate-200 px-3 py-2 text-slate-800">Manodopera tecnica</td>
+                <td class="border border-slate-200 px-3 py-2 text-center font-mono">${Number(r.ore) || 0} h</td>
+                <td class="border border-slate-200 px-3 py-2 text-right font-mono">${formatEuro(r.tariffa)}</td>
+                <td class="border border-slate-200 px-3 py-2 text-right font-mono font-semibold">${formatEuro(t.manodopera)}</td>
+              </tr>
+              ${ricambiRows}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end pt-2 print-avoid-break">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
+            <div class="font-bold uppercase text-slate-400 text-[10px] mb-2">Firma Cliente</div>
+            <div class="h-24 bg-white rounded-xl border border-slate-200 flex items-center justify-center p-2">
+              ${r.firma ? `<img src="${r.firma}" alt="Firma cliente" class="max-h-20 object-contain" />` : '<span class="text-slate-400 italic">Firma non presente</span>'}
+            </div>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-right text-xs space-y-1">
+            <div class="flex justify-between text-slate-600"><span>Imponibile:</span><strong class="text-slate-900 font-mono">${formatEuro(t.imponibile)}</strong></div>
+            <div class="flex justify-between text-slate-600"><span>IVA (${t.ivaRate}%):</span><strong class="text-slate-900 font-mono">${formatEuro(t.iva)}</strong></div>
+            <div class="flex justify-between pt-2 border-t border-slate-200 text-base font-extrabold text-blue-700"><span>Totale:</span><span class="font-mono">${formatEuro(t.totale)}</span></div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 text-[11px] text-slate-500 space-y-1 print-avoid-break">
+          <div>${escapeSvg(db.settings?.fiscalNotes || 'Tutti gli importi del listino sono IVA esclusa. Pagamenti: bonifico, POS e contanti.')}</div>
+          <div>Recapiti tecnici: Stefano Palombi 3356880856 • Jacopo Baleani 3455886221 • Stefano Rosone 3385445442</div>
         </div>
       `;
       document.getElementById('print-modal').classList.remove('hidden');
+      lucide.createIcons();
     }
 
     function renderClients() {
