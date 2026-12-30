@@ -21,16 +21,27 @@
       cursor: crosshair;
     }
     @media print {
-      .no-print {
+      .no-print,
+      #auth-screen,
+      #app-shell,
+      #report-modal,
+      #detail-modal,
+      #csv-import-modal,
+      #share-modal,
+      #toast-container {
         display: none !important;
       }
       body {
         background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
       #print-modal {
+        display: block !important;
         position: static !important;
-        background: transparent !important;
+        background: #ffffff !important;
         padding: 0 !important;
+        margin: 0 !important;
         overflow: visible !important;
       }
       #print-area {
@@ -38,6 +49,7 @@
         border: none !important;
         padding: 0 !important;
         max-width: 100% !important;
+        width: 100% !important;
         border-radius: 0 !important;
       }
       .print-avoid-break {
@@ -46,7 +58,7 @@
       }
       .print-photo-img {
         height: auto !important;
-        max-height: 240px !important;
+        max-height: 260px !important;
         object-fit: contain !important;
       }
       table, tr, figure {
@@ -109,18 +121,6 @@
           </button>
         </form>
 
-        <div class="relative flex items-center py-1">
-          <div class="flex-grow border-t border-slate-200"></div>
-          <span class="px-3 text-[11px] font-semibold uppercase text-slate-400">oppure</span>
-          <div class="flex-grow border-t border-slate-200"></div>
-        </div>
-
-        <button type="button" onclick="enterDemoMode()"
-          class="w-full py-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-sm font-bold flex items-center justify-center gap-2 transition">
-          <i data-lucide="eye" class="w-4 h-4"></i>
-          Entra in Demo (sola lettura)
-        </button>
-
         <p id="auth-mode-hint" class="text-[11px] text-slate-500 text-center leading-relaxed">
           Modalità locale attiva finché non inserisci la configurazione Firebase nel codice.
         </p>
@@ -138,9 +138,6 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="font-extrabold text-sm sm:text-base tracking-tight">Assistenza Palombi</span>
-              <span id="demo-badge" class="hidden text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-400 text-slate-950">
-                Demo · Sola lettura
-              </span>
             </div>
             <div class="flex items-center gap-2 text-[11px] text-slate-300">
               <span id="sync-dot" class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -156,11 +153,6 @@
             class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center gap-1.5 transition">
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span>Nuovo Rapportino</span>
-          </button>
-
-          <button type="button" id="exit-demo-btn" onclick="exitDemoMode()"
-            class="hidden px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition">
-            Esci dalla Demo
           </button>
 
           <button type="button" id="logout-btn" onclick="handleLogout()"
@@ -186,18 +178,6 @@
         </button>
       </nav>
     </header>
-
-    <div id="demo-banner" class="hidden bg-amber-50 border-b border-amber-200 text-amber-950 no-print">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2 font-medium">
-          <i data-lucide="info" class="w-4 h-4 text-amber-700 shrink-0"></i>
-          <span>Stai esplorando una <strong>Demo in sola lettura</strong> con dati fittizi, foto tecniche e firma dimostrativa. Nessuna modifica viene salvata.</span>
-        </div>
-        <button type="button" onclick="exitDemoMode()" class="font-bold underline text-amber-900 hover:text-amber-700">
-          Vai al Login
-        </button>
-      </div>
-    </div>
 
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
       <section id="tab-dashboard" class="space-y-6">
@@ -541,7 +521,10 @@
           </div>
           <h3 id="detail-cliente" class="text-lg font-bold mt-1">Cliente</h3>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="detail-share-btn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="share-2" class="w-4 h-4"></i> Condividi
+          </button>
           <button type="button" id="detail-pdf-btn" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center gap-1.5 transition">
             <i data-lucide="printer" class="w-4 h-4"></i> PDF / Stampa
           </button>
@@ -559,12 +542,15 @@
 
   <div id="print-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-8">
     <div class="max-w-3xl mx-auto space-y-4">
-      <div class="flex items-center justify-between bg-slate-900 text-white px-4 py-3 rounded-2xl no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 text-white px-4 py-3 rounded-2xl no-print">
         <span class="text-sm font-bold flex items-center gap-2">
           <i data-lucide="file-text" class="w-4 h-4 text-blue-400"></i> Anteprima Rapportino PDF
         </span>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center gap-1.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="print-share-btn" onclick="shareReport(currentPrintReportId)" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="share-2" class="w-4 h-4"></i> Condividi
+          </button>
+          <button type="button" id="print-trigger-btn" onclick="triggerPrintReport()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center gap-1.5">
             <i data-lucide="printer" class="w-4 h-4"></i> Stampa / Salva PDF
           </button>
           <button type="button" onclick="closePrintModal()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">
@@ -573,6 +559,34 @@
         </div>
       </div>
       <div id="print-area" class="bg-white rounded-2xl shadow-2xl p-6 sm:p-8 space-y-5 text-slate-900"></div>
+    </div>
+  </div>
+
+  <div id="share-modal" class="fixed inset-0 z-[60] hidden bg-slate-900/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-8 no-print">
+    <div class="max-w-lg mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="share-2" class="w-4 h-4 text-emerald-400"></i>
+          <h3 id="share-modal-title" class="text-sm font-extrabold">Condividi Rapportino</h3>
+        </div>
+        <button type="button" onclick="closeShareModal()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold">
+          Chiudi
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <textarea id="share-text-box" rows="10" readonly class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-mono text-slate-800 focus:outline-none"></textarea>
+        <div class="flex flex-wrap items-center justify-end gap-2">
+          <button type="button" onclick="copyShareText()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-4 h-4"></i> Copia testo
+          </button>
+          <a id="share-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+            WhatsApp
+          </a>
+          <a id="share-email-link" href="#" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">
+            Email
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -754,9 +768,9 @@
     }
 
     let db = createDefaultData();
-    let isDemoMode = false;
     let authMode = 'login';
     let currentUser = null;
+    let currentPrintReportId = null;
     let draftPhotos = [];
     let signaturePadReady = false;
     let hasSignatureDrawn = false;
@@ -823,7 +837,6 @@
     }
 
     function saveLocalData() {
-      if (isDemoMode) return;
       try {
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(db));
       } catch (err) {
@@ -842,15 +855,12 @@
     }
 
     function savePendingQueue() {
-      if (isDemoMode) return;
       try {
         localStorage.setItem(PENDING_QUEUE_KEY, JSON.stringify(pendingQueue));
       } catch (_) {}
     }
 
     function enqueueOperation(op) {
-      if (isDemoMode) return;
-      // Sostituisce eventuali operazioni pendenti sullo stesso documento
       pendingQueue = pendingQueue.filter(item => !(item.subCollection === op.subCollection && item.id === op.id));
       pendingQueue.push({ ...op, attempts: op.attempts || 0, queuedAt: new Date().toISOString() });
       savePendingQueue();
@@ -868,29 +878,11 @@
     }
 
     function guardWrite() {
-      if (isDemoMode) {
-        showToast('Modalità Demo: modifiche disabilitate in sola lettura.', 'warn');
-        return false;
-      }
       return true;
     }
 
     function applyRoleUI() {
-      const demo = isDemoMode;
-      ['demo-badge', 'demo-banner', 'exit-demo-btn'].forEach(id => document.getElementById(id).classList.toggle('hidden', !demo));
-      document.getElementById('logout-btn').classList.toggle('hidden', demo);
-      ['header-new-btn', 'add-client-btn', 'import-clients-csv-label', 'import-catalog-csv-label', 'import-json-label']
-        .forEach(id => document.getElementById(id).classList.toggle('hidden', demo));
-      ['save-settings-btn', 'add-catalog-btn'].forEach(id => {
-        const el = document.getElementById(id);
-        el.disabled = demo;
-        el.classList.toggle('opacity-50', demo);
-      });
-
-      if (demo) {
-        document.getElementById('current-user-label').textContent = 'Ospite Demo';
-        setSyncStatus('Demo locale (sola lettura)', 'bg-amber-400');
-      } else if (currentUser) {
+      if (currentUser) {
         document.getElementById('current-user-label').textContent = `${currentUser.tech} • ${currentUser.email}`;
         if (pendingQueue.length > 0) {
           setSyncStatus(`In coda (${pendingQueue.length})`, 'bg-amber-400');
@@ -938,7 +930,6 @@
       errEl.classList.add('hidden');
       localStorage.setItem(TECH_PREF_KEY, tech);
       localStorage.setItem(EMAIL_PREF_KEY, email);
-      isDemoMode = false;
 
       if (!firebaseEnabled || !firebaseAuth) {
         currentUser = { email, tech, uid: 'local-' + btoa(email).slice(0, 10) };
@@ -977,28 +968,8 @@
         try { await firebaseFns.signOut(firebaseAuth); } catch (_) {}
       }
       currentUser = null;
-      isDemoMode = false;
       const savedEmail = localStorage.getItem(EMAIL_PREF_KEY);
       if (savedEmail) document.getElementById('auth-email').value = savedEmail;
-      showAuthScreen();
-    }
-
-    function enterDemoMode() {
-      stopFirestoreListeners();
-      isDemoMode = true;
-      currentUser = { email: 'demo@assistenzapalombi.it', tech: 'Jacopo Baleani', uid: 'demo' };
-      db = createDefaultData();
-      closeDetailModal();
-      closeReportModal();
-      closeCsvImportModal();
-      showApp();
-      showToast('Modalità Demo attiva (sola lettura)', 'info');
-    }
-
-    function exitDemoMode() {
-      isDemoMode = false;
-      currentUser = null;
-      db = loadLocalData();
       showAuthScreen();
     }
 
@@ -1012,20 +983,19 @@
     }
 
     function startFirestoreListeners() {
-      if (isDemoMode || !firebaseEnabled || !firebaseDb || !firebaseFns) return;
+      if (!firebaseEnabled || !firebaseDb || !firebaseFns) return;
       stopFirestoreListeners();
       const { collection, doc, onSnapshot, setDoc } = firebaseFns;
       const basePath = `artifacts/${APP_ID}/public/data`;
 
       const applyCollectionChanges = (subCollection, snap, onMutate) => {
-        if (isDemoMode) return;
         const pendingIds = new Set(pendingQueue.filter(q => q.subCollection === subCollection).map(q => q.id));
         let changed = false;
 
         snap.docChanges().forEach(change => {
           const id = change.doc.id;
           if (pendingIds.has(id) && change.type !== 'removed') {
-            return; // Non sovrascrivere un record in attesa di retry/flush
+            return;
           }
           const data = { id, ...change.doc.data() };
           if (change.type === 'added' || change.type === 'modified') {
@@ -1095,7 +1065,6 @@
 
       const settingsDoc = doc(firebaseDb, `${basePath}/settings/main`);
       firestoreUnsubs.push(onSnapshot(settingsDoc, snap => {
-        if (isDemoMode) return;
         const hasPendingSettings = pendingQueue.some(q => q.subCollection === 'settings' && q.id === 'main');
         if (snap.exists()) {
           if (!hasPendingSettings) {
@@ -1181,7 +1150,7 @@
     }
 
     async function flushPendingQueue() {
-      if (isDemoMode || isFlushingQueue || !pendingQueue.length) return;
+      if (isFlushingQueue || !pendingQueue.length) return;
       if (!firebaseEnabled || !firebaseDb || !firebaseFns) return;
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         setSyncStatus(`Offline • In coda (${pendingQueue.length})`, 'bg-amber-400');
@@ -1643,10 +1612,6 @@
       const statusBadge = { 'Chiuso': 'bg-emerald-100 text-emerald-800', 'In corso': 'bg-amber-100 text-amber-800', 'Da fare': 'bg-slate-100 text-slate-700' };
       listEl.innerHTML = filtered.map(r => {
         const t = calcReportTotals(r);
-        const editBtns = isDemoMode ? '' : `
-          <button type="button" onclick="editReport('${escapeHtml(r.id)}')" title="Modifica" class="p-2 rounded-xl bg-slate-100 hover:bg-amber-50 text-slate-700 hover:text-amber-700 transition"><i data-lucide="pencil" class="w-4 h-4"></i></button>
-          <button type="button" onclick="deleteReport('${escapeHtml(r.id)}')" title="Elimina" class="p-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-700 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-        `;
         return `
           <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between gap-4">
             <div class="space-y-2.5">
@@ -1667,8 +1632,10 @@
               <div class="text-sm font-extrabold text-slate-900">${formatEuro(t.totale)}</div>
               <div class="flex items-center gap-1.5">
                 <button type="button" onclick="openDetailModal('${escapeHtml(r.id)}')" class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold flex items-center gap-1 transition"><i data-lucide="eye" class="w-4 h-4"></i> Apri</button>
+                <button type="button" onclick="shareReport('${escapeHtml(r.id)}')" title="Condividi" class="p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition"><i data-lucide="share-2" class="w-4 h-4"></i></button>
                 <button type="button" onclick="openPrintPreview('${escapeHtml(r.id)}')" title="PDF / Stampa" class="p-2 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 transition"><i data-lucide="printer" class="w-4 h-4"></i></button>
-                ${editBtns}
+                <button type="button" onclick="editReport('${escapeHtml(r.id)}')" title="Modifica" class="p-2 rounded-xl bg-slate-100 hover:bg-amber-50 text-slate-700 hover:text-amber-700 transition"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                <button type="button" onclick="deleteReport('${escapeHtml(r.id)}')" title="Elimina" class="p-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-700 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
               </div>
             </div>
           </article>
@@ -1680,6 +1647,37 @@
     function openDetailModal(id) {
       const r = db.reports.find(x => x.id === id);
       if (!r) return;
+      const t = calcReportTotals(r);
+      document.getElementById('detail-numero').textContent = r.numero || 'INT';
+      document.getElementById('detail-stato').textContent = r.stato;
+      document.getElementById('detail-cliente').textContent = r.clienteNome;
+      const editBtn = document.getElementById('detail-edit-btn');
+      editBtn.classList.remove('hidden');
+      editBtn.onclick = () => { closeDetailModal(); editReport(r.id); };
+      document.getElementById('detail-share-btn').onclick = () => { shareReport(r.id); };
+      document.getElementById('detail-pdf-btn').onclick = () => { closeDetailModal(); openPrintPreview(r.id); };
+      const photosHtml = (r.foto && r.foto.length)
+        ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${r.foto.map((src, i) => `<figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-900"><img src="${escapeHtml(src)}" alt="Foto ${i + 1}" class="w-full h-48 object-cover" /></figure>`).join('')}</div>`
+        : '<div class="text-xs text-slate-400 italic py-4 text-center border border-dashed border-slate-200 rounded-xl">Nessuna foto allegata.</div>';
+      document.getElementById('detail-body').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
+          <div><div class="font-bold uppercase text-slate-400 text-[10px]">Intervento</div><div class="text-sm font-bold">${escapeHtml(r.tipo || 'Intervento')}</div><div>${formatDateIT(r.data)} • ${escapeHtml(r.tecnico)}</div></div>
+          <div><div class="font-bold uppercase text-slate-400 text-[10px]">Apparecchiatura</div><div class="text-sm font-bold">${escapeHtml(r.macchinaCat || '')} ${escapeHtml(r.macchinaModello || '')}</div><div class="font-mono">S/N: ${escapeHtml(r.macchinaSn || 'N/D')}</div></div>
+        </div>
+        <p class="text-sm bg-white p-3.5 rounded-xl border border-slate-200 whitespace-pre-line">${escapeHtml(r.descrizione || 'Nessuna nota.')}</p>
+        ${photosHtml}
+        <div class="flex justify-between items-center bg-slate-50 p-4 rounded-2xl border border-slate-200 text-sm font-bold text-blue-700">
+          <span>Totale (IVA ${t.ivaRate}%)</span><span>${formatEuro(t.totale)}</span>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function openPrintPreview(id) {
+      const r = db.reports.find(x => x.id === id);
+      if (!r) return;
+      currentPrintReportId = r.id;
       const t = calcReportTotals(r);
       document.getElementById('detail-numero').textContent = r.numero || 'INT';
       document.getElementById('detail-stato').textContent = r.stato;
@@ -1838,16 +1836,176 @@
       lucide.createIcons();
     }
 
-    function renderClients() {
-      const el = document.getElementById('clients-list');
-      const clients = db.clients || [];
-      el.innerHTML = clients.length ? clients.map(c => `
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-1">
-          <h3 class="font-bold text-slate-900 text-sm">${escapeHtml(c.nome)}</h3>
-          <p class="text-xs text-slate-500">${escapeHtml([c.indirizzo, c.cap, c.citta].filter(Boolean).join(' '))}</p>
-          <p class="text-xs text-slate-600">${escapeHtml(c.tel || '')} ${c.email ? '• ' + escapeHtml(c.email) : ''}</p>
-        </div>
-      `).join('') : '<div class="col-span-full bg-white rounded-2xl p-6 text-xs text-slate-500 border border-slate-200">Nessun cliente registrato.</div>';
+    async function waitForPrintImages(container) {
+      const imgs = Array.from(container.querySelectorAll('img'));
+      if (!imgs.length) return;
+      await Promise.all(imgs.map(img => new Promise(resolve => {
+        if (img.complete && img.naturalWidth > 0) {
+          if (typeof img.decode === 'function') {
+            img.decode().then(resolve).catch(resolve);
+          } else {
+            resolve();
+          }
+          return;
+        }
+        const done = () => {
+          img.removeEventListener('load', done);
+          img.removeEventListener('error', done);
+          resolve();
+        };
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+        setTimeout(resolve, 2500);
+      })));
+    }
+
+    async function triggerPrintReport() {
+      const printModal = document.getElementById('print-modal');
+      const printArea = document.getElementById('print-area');
+      if (!printModal || !printArea || !printArea.innerHTML.trim()) {
+        if (currentPrintReportId) {
+          openPrintPreview(currentPrintReportId);
+        } else {
+          showToast('Apri prima un rapportino da stampare.', 'warn');
+          return;
+        }
+      }
+
+      closeDetailModal();
+      closeReportModal();
+      closeCsvImportModal();
+      closeShareModal();
+      printModal.classList.remove('hidden');
+
+      const btn = document.getElementById('print-trigger-btn');
+      if (btn) btn.disabled = true;
+
+      try {
+        await waitForPrintImages(printArea);
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        if (typeof window.print === 'function') {
+          window.print();
+        } else {
+          showToast('Stampa non supportata in questo browser.', 'warn');
+        }
+      } catch (err) {
+        console.warn('Errore durante la stampa:', err);
+        try { window.print(); } catch (_) {
+          showToast('Impossibile avviare la stampa.', 'error');
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function buildReportShareText(r) {
+      const t = calcReportTotals(r);
+      const lines = [
+        `Rapportino ${r.numero || 'INT'} – ${r.clienteNome || 'Cliente'}`,
+        `Data: ${formatDateIT(r.data)}${r.ora ? ' ' + r.ora : ''} | Stato: ${r.stato || 'In corso'}`,
+        `Tecnico: ${r.tecnico || '-'} | Tipo: ${r.tipo || 'Intervento'}`,
+        `Apparecchio: ${[r.macchinaCat, r.macchinaModello].filter(Boolean).join(' - ') || '-'} | S/N: ${r.macchinaSn || 'N/D'}`,
+        r.clienteIndirizzo ? `Indirizzo: ${r.clienteIndirizzo}` : null,
+        r.clienteTel ? `Tel: ${r.clienteTel}` : null,
+        r.descrizione ? `Attività: ${r.descrizione}` : null,
+        `Imponibile: ${formatEuro(t.imponibile)} | IVA ${t.ivaRate}%: ${formatEuro(t.iva)} | Totale: ${formatEuro(t.totale)}`,
+        `Recapiti: Stefano Palombi 3356880856 • Jacopo Baleani 3455886221 • Stefano Rosone 3385445442`
+      ].filter(Boolean);
+      return lines.join('\n');
+    }
+
+    function dataUrlToFile(dataUrl, filename) {
+      try {
+        const parts = String(dataUrl || '').split(',');
+        if (parts.length < 2) return null;
+        const mimeMatch = parts[0].match(/data:([^;]+);base64/);
+        const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+        const binary = atob(parts[1]);
+        const len = binary.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) bytes[i] = binary.charCodeAt(i);
+        return new File([bytes], filename, { type: mime });
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function openShareModal(r, text) {
+      const subject = encodeURIComponent(`Rapportino ${r.numero || ''} – ${r.clienteNome || ''}`);
+      const body = encodeURIComponent(text);
+      document.getElementById('share-modal-title').textContent = `Condividi ${r.numero || 'Rapportino'}`;
+      document.getElementById('share-text-box').value = text;
+      document.getElementById('share-whatsapp-link').href = `https://wa.me/?text=${body}`;
+      document.getElementById('share-email-link').href = `mailto:${encodeURIComponent(r.clienteEmail || '')}?subject=${subject}&body=${body}`;
+      document.getElementById('share-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeShareModal() {
+      document.getElementById('share-modal').classList.add('hidden');
+    }
+
+    async function copyShareText() {
+      const text = document.getElementById('share-text-box')?.value || '';
+      if (!text) return;
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(text);
+          showToast('Riepilogo copiato negli appunti', 'success');
+          return;
+        }
+      } catch (_) {}
+      const ta = document.getElementById('share-text-box');
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Riepilogo copiato negli appunti', 'success');
+      } catch (_) {
+        showToast('Seleziona e copia il testo manualmente.', 'warn');
+      }
+    }
+
+    async function shareReport(id) {
+      const targetId = id || currentPrintReportId;
+      const r = db.reports.find(x => x.id === targetId);
+      if (!r) {
+        showToast('Rapportino non trovato per la condivisione.', 'warn');
+        return;
+      }
+
+      const text = buildReportShareText(r);
+      const title = `Rapportino ${r.numero || ''} – ${r.clienteNome || 'Assistenza Palombi'}`;
+
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        const files = [];
+        if (Array.isArray(r.foto) && r.foto.length) {
+          const f = dataUrlToFile(r.foto[0], `${r.numero || 'rapportino'}-foto-1.jpg`);
+          if (f) files.push(f);
+        }
+
+        try {
+          if (files.length && typeof navigator.canShare === 'function' && navigator.canShare({ files })) {
+            await navigator.share({ title, text, files });
+            showToast('Rapportino condiviso', 'success');
+            return;
+          }
+          await navigator.share({ title, text });
+          showToast('Rapportino condiviso', 'success');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(text);
+          showToast('Testo copiato negli appunti. Apertura opzioni di condivisione.', 'info');
+        }
+      } catch (_) {}
+
+      openShareModal(r, text);
     }
 
     async function saveNewClient() {
@@ -1899,7 +2057,7 @@
           <div class="font-medium text-slate-800">${escapeHtml(item.nome)}</div>
           <div class="flex items-center gap-3">
             <span class="font-bold text-slate-900">${formatEuro(item.prezzo)}</span>
-            ${isDemoMode ? '' : `<button type="button" onclick="removeCatalogItem('${escapeHtml(item.id)}')" class="text-xs text-red-600 font-bold">Elimina</button>`}
+            <button type="button" onclick="removeCatalogItem('${escapeHtml(item.id)}')" class="text-xs text-red-600 font-bold">Elimina</button>
           </div>
         </div>
       `).join('') : '<div class="py-4 text-xs text-slate-400 italic">Nessun articolo a listino.</div>';
@@ -2055,7 +2213,6 @@
         await authMod.setPersistence(firebaseAuth, authMod.browserLocalPersistence);
 
         authMod.onAuthStateChanged(firebaseAuth, user => {
-          if (isDemoMode) return;
           if (user) {
             const savedTech = localStorage.getItem(TECH_PREF_KEY);
             const tech = TECHNICIANS.includes(savedTech)
@@ -2089,7 +2246,7 @@
         });
 
         window.addEventListener('online', () => {
-          if (!isDemoMode && currentUser) flushPendingQueue();
+          if (currentUser) flushPendingQueue();
         });
       } catch (err) {
         console.warn('Firebase non inizializzato:', err);
@@ -2098,11 +2255,12 @@
     }
 
     Object.assign(window, {
-      setAuthMode, handleAuthSubmit, handleLogout, enterDemoMode, exitDemoMode,
+      setAuthMode, handleAuthSubmit, handleLogout,
       switchTab, openNewReport, editReport, deleteReport, saveReport,
       closeReportModal, autofillClient, addEmptyRicambioRow, addRicambioFromListino,
       recalcTotals, handlePhotoUpload, removeDraftPhoto, clearSignature,
-      openDetailModal, closeDetailModal, openPrintPreview, closePrintModal,
+      openDetailModal, closeDetailModal, openPrintPreview, closePrintModal, triggerPrintReport,
+      shareReport, openShareModal, closeShareModal, copyShareText,
       openClientForm, closeClientForm, saveNewClient, saveSettings,
       addCatalogItem, removeCatalogItem, exportCSV, exportJSON, importJSON,
       handleImportClientsCSV, handleImportCatalogCSV, renderCsvPreviewTable,
