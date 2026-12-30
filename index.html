@@ -616,64 +616,64 @@
               Annulla
             </button>
             <button type="button" id="csv-confirm-btn" onclick="confirmCsvImport()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
-              Conferma Importazione
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script type="module">
-    const MANUAL_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyDcCCg55Qdi4LYTl49Ka5ZPzuIyeJL67EU",
-      authDomain: "assistenza-palombi.firebaseapp.com",
-      projectId: "assistenza-palombi",
-      storageBucket: "assistenza-palombi.firebasestorage.app",
-      messagingSenderId: "457404675085",
-      appId: "1:457404675085:web:d55574e0070ba73dfb1144",
-      measurementId: "G-5FYWM8QH1W"
-    };
-
-    const LOCAL_STORAGE_KEY = 'assistenza_palombi_real_v1';
-    const PENDING_QUEUE_KEY = 'assistenza_palombi_pending_queue_v1';
-    const TECH_PREF_KEY = 'assistenza_palombi_tech';
-    const EMAIL_PREF_KEY = 'assistenza_palombi_email';
-    const APP_ID = 'assistenza-palombi-app';
-    const TECHNICIANS = ['Jacopo Baleani', 'Stefano Palombi', 'Stefano Rosone'];
-    const MAX_FIRESTORE_DOC_BYTES = 820000; // Margine di sicurezza sotto il limite 1 MiB di Firestore
-
-    function escapeHtml(str) {
-      return String(str ?? '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      }[m]));
+    function mapAuthError(err) {
+      const code = String(err?.code || '');
+      const map = {
+        'auth/invalid-credential': 'Email o password non validi.',
+        'auth/wrong-password': 'Password errata. Controlla e riprova.',
+        'auth/user-not-found': 'Nessun account trovato con questa email.',
+        'auth/email-already-in-use': 'Questa email è già registrata. Prova ad accedere.',
+        'auth/weak-password': 'Password troppo debole: usa almeno 6 caratteri.',
+        'auth/too-many-requests': 'Troppi tentativi falliti. Attendi qualche minuto e riprova.',
+        'auth/network-request-failed': 'Errore di rete durante l’autenticazione. Controlla la connessione.'
+      };
+      return map[code] || err?.message || 'Errore di autenticazione.';
     }
 
-    function escapeSvg(str) {
-      return String(str || '').replace(/[<>&'"]/g, m => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[m]));
-    }
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const tech = document.getElementById('auth-technician').value;
+      const errEl = document.getElementById('auth-error');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      errEl.classList.add('hidden');
+      localStorage.setItem(TECH_PREF_KEY, tech);
+      localStorage.setItem(EMAIL_PREF_KEY, email);
 
-    function stripUndefined(obj) {
-      if (Array.isArray(obj)) return obj.map(stripUndefined);
-      if (obj && typeof obj === 'object') {
-        const out = {};
-        for (const [k, v] of Object.entries(obj)) {
-          if (v !== undefined) out[k] = stripUndefined(v);
-        }
-        return out;
+      if (!firebaseEnabled || !firebaseAuth) {
+        currentUser = { email, tech, uid: 'local-' + btoa(email).slice(0, 10) };
+        db = loadLocalData();
+        showApp();
+        showToast(`Accesso locale come ${tech}`, 'success');
+        return;
       }
-      return obj;
-    }
 
-    function estimateUtf8Bytes(value) {
+      submitBtn.disabled = true;
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = authMode === 'login' ? 'Accesso in corso...' : 'Registrazione...';
+
       try {
-        return new TextEncoder().encode(JSON.stringify(value)).length;
-      } catch (_) {
-        return JSON.stringify(value).length * 2;
+        const { setPersistence, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword } = firebaseFns;
+        setPersistence(firebaseAuth, browserLocalPersistence).catch(() => {});
+        const cred = authMode === 'login'
+          ? await signInWithEmailAndPassword(firebaseAuth, email, password)
+          : await createUserWithEmailAndPassword(firebaseAuth, email, password);
+
+        const resolvedEmail = cred.user.email || email;
+        localStorage.setItem(EMAIL_PREF_KEY, resolvedEmail);
+        currentUser = { email: resolvedEmail, tech, uid: cred.user.uid };
+        db = loadLocalData();
+        startFirestoreListeners();
+        flushPendingQueue();
+        showApp();
+        showToast(`Accesso effettuato (${tech})`, 'success');
+      } catch (err) {
+        errEl.textContent = mapAuthError(err);
+        errEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
       }
     }
 
@@ -2196,21 +2196,21 @@
       document.getElementById('csv-import-modal').classList.add('hidden');
     }
 
-    async function initFirebaseIfConfigured() {
-      try {
-        const [{ initializeApp }, authMod, dbMod] = await Promise.all([
-          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
-          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
-          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
-        ]);
-        const app = initializeApp(MANUAL_FIREBASE_CONFIG);
-        firebaseAuth = authMod.getAuth(app);
-        firebaseDb = dbMod.getFirestore(app);
-        firebaseFns = { ...authMod, ...dbMod };
-        firebaseEnabled = true;
-        document.getElementById('auth-mode-hint').textContent = 'Firebase Cloud attivo: autenticazione persistente e sincronizzazione in tempo reale abilitate.';
+        await authMod.setPersistence(firebaseAuth, authMod.browserLocalPersistence).catch(() => {});
 
-        await authMod.setPersistence(firebaseAuth, authMod.browserLocalPersistence);
+        const techSelect = document.getElementById('auth-technician');
+        if (techSelect) {
+          techSelect.addEventListener('change', () => {
+            const selectedTech = techSelect.value;
+            if (TECHNICIANS.includes(selectedTech)) {
+              localStorage.setItem(TECH_PREF_KEY, selectedTech);
+              if (currentUser) {
+                currentUser = { ...currentUser, tech: selectedTech };
+                applyRoleUI();
+              }
+            }
+          });
+        }
 
         authMod.onAuthStateChanged(firebaseAuth, user => {
           if (user) {
