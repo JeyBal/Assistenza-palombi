@@ -44,10 +44,8 @@
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-screen antialiased">
 
-  <!-- TOAST / NOTIFICHE -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none no-print"></div>
 
-  <!-- SCHERMATA LOGIN / DEMO -->
   <section id="auth-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="bg-slate-900 px-6 py-7 text-white text-center space-y-2">
@@ -59,7 +57,6 @@
       </div>
 
       <div class="p-6 space-y-5">
-        <!-- Switch Login / Registrazione -->
         <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-xl">
           <button type="button" id="tab-login" onclick="setAuthMode('login')" class="py-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition">
             Accedi
@@ -117,9 +114,7 @@
     </div>
   </section>
 
-  <!-- APPLICAZIONE PRINCIPALE -->
   <div id="app-shell" class="hidden min-h-screen flex flex-col">
-    <!-- HEADER -->
     <header class="sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-800 no-print">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -162,7 +157,6 @@
         </div>
       </div>
 
-      <!-- NAVIGAZIONE TAB -->
       <nav class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto pb-2">
         <button type="button" data-tab="dashboard" onclick="switchTab('dashboard')"
           class="nav-tab px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white whitespace-nowrap transition">
@@ -179,7 +173,6 @@
       </nav>
     </header>
 
-    <!-- BANNER DEMO -->
     <div id="demo-banner" class="hidden bg-amber-50 border-b border-amber-200 text-amber-950 no-print">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2 font-medium">
@@ -192,12 +185,8 @@
       </div>
     </div>
 
-    <!-- CONTENUTO PRINCIPALE -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-
-      <!-- TAB 1: DASHBOARD & INTERVENTI -->
       <section id="tab-dashboard" class="space-y-6">
-        <!-- KPI -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
             <div class="text-[11px] font-bold uppercase text-slate-400">Rapportini Totali</div>
@@ -217,7 +206,6 @@
           </div>
         </div>
 
-        <!-- FILTRI -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div class="lg:col-span-2 relative">
             <input id="filter-search" type="text" oninput="renderInterventi()"
@@ -240,11 +228,9 @@
           </select>
         </div>
 
-        <!-- LISTA INTERVENTI -->
         <div id="reports-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
       </section>
 
-      <!-- TAB 2: CLIENTI & STORICO -->
       <section id="tab-clients" class="hidden space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -280,10 +266,8 @@
         <div id="clients-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
-      <!-- TAB 3: LISTINO & IMPOSTAZIONI -->
       <section id="tab-settings" class="hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- IMPOSTAZIONI AZIENDALI -->
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
             <h2 class="text-base font-extrabold text-slate-900">Parametri &amp; Diritto di Chiamata</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -318,7 +302,6 @@
             </button>
           </div>
 
-          <!-- ESPORTAZIONE & BACKUP -->
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
             <h2 class="text-base font-extrabold text-slate-900">Esportazione &amp; Backup</h2>
             <p class="text-xs text-slate-500">Esporta i rapportini in CSV (compatibile Excel / Danea Easyfatt) oppure salva/ripristina un backup JSON.</p>
@@ -341,7 +324,6 @@
           </div>
         </div>
 
-        <!-- LISTINO RICAMBI -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
           <h2 class="text-base font-extrabold text-slate-900">Listino Ricambi &amp; Materiali</h2>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -359,7 +341,6 @@
     </main>
   </div>
 
-  <!-- MODAL NUOVO / MODIFICA RAPPORTINO -->
   <div id="report-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 no-print">
     <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
@@ -461,7 +442,6 @@
           <textarea id="rep-descrizione" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
         </div>
 
-        <!-- COSTI & DIRITTO DI CHIAMATA -->
         <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <label class="inline-flex items-center gap-2 text-sm font-bold text-slate-900 cursor-pointer">
@@ -485,7 +465,6 @@
             </div>
           </div>
 
-          <!-- RICAMBI -->
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-bold uppercase text-slate-500">Ricambi / Materiali</span>
@@ -503,7 +482,6 @@
           <div id="rep-totals-summary" class="pt-3 border-t border-slate-200 text-xs sm:text-sm flex flex-wrap justify-between gap-2 font-bold text-slate-900"></div>
         </div>
 
-        <!-- FOTO & FIRMA -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3">
             <div class="flex items-center justify-between">
@@ -531,7 +509,7 @@
           <button type="button" onclick="closeReportModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
             Annulla
           </button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">
+          <button type="submit" id="report-save-btn" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">
             Salva Rapportino
           </button>
         </div>
@@ -539,7 +517,6 @@
     </div>
   </div>
 
-  <!-- MODAL DETTAGLIO RAPPORTINO (SOLA LETTURA / DEMO) -->
   <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-8 no-print">
     <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
       <div class="bg-slate-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
@@ -566,7 +543,6 @@
     </div>
   </div>
 
-  <!-- MODAL ANTEPRIMA STAMPA / PDF -->
   <div id="print-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-8">
     <div class="max-w-3xl mx-auto space-y-4">
       <div class="flex items-center justify-between bg-slate-900 text-white px-4 py-3 rounded-2xl no-print">
@@ -586,7 +562,6 @@
     </div>
   </div>
 
-  <!-- MODAL ANTEPRIMA IMPORT CSV DANEA -->
   <div id="csv-import-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-8 no-print">
     <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
       <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
@@ -622,7 +597,6 @@
   </div>
 
   <script type="module">
-    // Configurazione Firebase del progetto "assistenza-palombi" già integrata
     const MANUAL_FIREBASE_CONFIG = {
       apiKey: "AIzaSyDcCCg55Qdi4LYTl49Ka5ZPzuIyeJL67EU",
       authDomain: "assistenza-palombi.firebaseapp.com",
@@ -634,16 +608,24 @@
     };
 
     const LOCAL_STORAGE_KEY = 'assistenza_palombi_real_v1';
+    const TECH_PREF_KEY = 'assistenza_palombi_tech';
     const APP_ID = 'assistenza-palombi-app';
     const TECHNICIANS = ['Jacopo Baleani', 'Stefano Palombi', 'Stefano Rosone'];
-    const TECH_CONTACTS = {
-      'Jacopo Baleani': '3455886221',
-      'Stefano Palombi': '3356880856',
-      'Stefano Rosone': '3385445442'
-    };
 
     function escapeSvg(str) {
       return String(str || '').replace(/[<>&'"]/g, m => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[m]));
+    }
+
+    function stripUndefined(obj) {
+      if (Array.isArray(obj)) return obj.map(stripUndefined);
+      if (obj && typeof obj === 'object') {
+        const out = {};
+        for (const [k, v] of Object.entries(obj)) {
+          if (v !== undefined) out[k] = stripUndefined(v);
+        }
+        return out;
+      }
+      return obj;
     }
 
     function makeDemoPhotoDataUri(title, subtitle, accentColor, kind) {
@@ -719,87 +701,18 @@
         ],
         reports: [
           {
-            id: 'r101',
-            numero: 'INT-2026-001',
-            data: today,
-            ora: '09:15',
-            tecnico: 'Jacopo Baleani',
-            stato: 'Chiuso',
-            tipo: 'Manutenzione ordinaria',
-            clienteNome: 'Studio Odontoiatrico Rossi',
-            clienteIndirizzo: 'Via Tuscolana 120, Roma',
-            clienteTel: '06 4455667',
-            clienteEmail: 'segreteria@studiorossi.it',
-            macchinaCat: 'Autoclave',
-            macchinaModello: 'MELAG Vacuklav 24B+',
-            macchinaSn: 'MLG-24B-8812',
+            id: 'r101', numero: 'INT-2026-001', data: today, ora: '09:15', tecnico: 'Jacopo Baleani', stato: 'Chiuso',
+            tipo: 'Manutenzione ordinaria', clienteNome: 'Studio Odontoiatrico Rossi', clienteIndirizzo: 'Via Tuscolana 120, Roma',
+            clienteTel: '06 4455667', clienteEmail: 'segreteria@studiorossi.it', macchinaCat: 'Autoclave',
+            macchinaModello: 'MELAG Vacuklav 24B+', macchinaSn: 'MLG-24B-8812',
             descrizione: 'Sostituzione guarnizione porta, pulizia camera e verifica ciclo Classe B con esito positivo.',
-            dirittoAttivo: true,
-            dirittoImporto: 60,
-            ore: 1.5,
-            tariffa: 60,
-            ricambi: [
-              { nome: 'Guarnizione porta Autoclave MELAG', qty: 1, prezzo: 38 },
-              { nome: 'Filtro batteriologico sterile', qty: 1, prezzo: 18.5 }
-            ],
+            dirittoAttivo: true, dirittoImporto: 60, ore: 1.5, tariffa: 60,
+            ricambi: [{ nome: 'Guarnizione porta Autoclave MELAG', qty: 1, prezzo: 38 }, { nome: 'Filtro batteriologico sterile', qty: 1, prezzo: 18.5 }],
             foto: [
               makeDemoPhotoDataUri('Camera Autoclave MELAG', 'Guarnizione nuova & test tenuta', '#38bdf8', 'autoclave'),
               makeDemoPhotoDataUri('Manometro Pressione 2.1 bar', 'Ciclo Classe B verificato', '#34d399', 'gauge')
             ],
             firma: makeDemoSignatureDataUri('Firma digitale demo — Dr. M. Rossi')
-          },
-          {
-            id: 'r102',
-            numero: 'INT-2026-002',
-            data: today,
-            ora: '11:45',
-            tecnico: 'Stefano Palombi',
-            stato: 'In corso',
-            tipo: 'Riparazione',
-            clienteNome: 'Clinica Odontoiatrica Appia',
-            clienteIndirizzo: 'Via Appia Nuova 650, Roma',
-            clienteTel: '06 7894321',
-            clienteEmail: 'info@clinicaappia.it',
-            macchinaCat: 'Riunito',
-            macchinaModello: 'KaVo ESTETICA E50 Life',
-            macchinaSn: 'KV50-99321',
-            descrizione: 'Calo pressione aria siringa aria/acqua e sostituzione elettrovalvola 24V di scarico.',
-            dirittoAttivo: true,
-            dirittoImporto: 60,
-            ore: 1,
-            tariffa: 60,
-            ricambi: [{ nome: 'Elettrovalvola 24V scarico', qty: 1, prezzo: 42 }],
-            foto: [
-              makeDemoPhotoDataUri('Gruppo Idrico Riunito KaVo', 'Sostituzione elettrovalvola 24V', '#fbbf24', 'unit')
-            ],
-            firma: makeDemoSignatureDataUri('Firma digitale demo — Clinica Appia')
-          },
-          {
-            id: 'r103',
-            numero: 'INT-2026-003',
-            data: today,
-            ora: '15:00',
-            tecnico: 'Stefano Rosone',
-            stato: 'Da fare',
-            tipo: 'Consegna muletto',
-            clienteNome: 'Studio Associato Bianchi & Neri',
-            clienteIndirizzo: 'Viale Marconi 188, Roma',
-            clienteTel: '06 5511223',
-            clienteEmail: 'segreteria@bianchineri.it',
-            macchinaCat: 'Autoclave',
-            macchinaModello: 'Tecnogaz Europa B evo',
-            macchinaSn: 'TG-EB-4410',
-            descrizione: 'Consegna unità muletto in attesa di verifica scheda in laboratorio.',
-            dirittoAttivo: true,
-            dirittoImporto: 60,
-            ore: 0.5,
-            tariffa: 60,
-            ricambi: [],
-            foto: [
-              makeDemoPhotoDataUri('Unità Muletto Pronta', 'Matricola temporanea verificata', '#60a5fa', 'autoclave'),
-              makeDemoPhotoDataUri('Controllo Valvola Sicurezza', 'Taratura pre-consegna OK', '#a78bfa', 'gauge')
-            ],
-            firma: null
           }
         ]
       };
@@ -811,6 +724,7 @@
     let currentUser = null;
     let draftPhotos = [];
     let signaturePadReady = false;
+    let hasSignatureDrawn = false;
     let isDrawing = false;
 
     let firebaseEnabled = false;
@@ -831,19 +745,17 @@
       el.className = `px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold ${colors[type] || colors.info}`;
       el.textContent = message;
       container.appendChild(el);
-      setTimeout(() => el.remove(), 3500);
+      setTimeout(() => el.remove(), 4200);
     }
 
     function formatEuro(val) {
-      const num = Number(val) || 0;
-      return num.toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
+      return (Number(val) || 0).toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
     }
 
     function formatDateIT(iso) {
       if (!iso) return '-';
       const parts = String(iso).split('-');
-      if (parts.length !== 3) return iso;
-      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : iso;
     }
 
     function calcReportTotals(r) {
@@ -865,10 +777,9 @@
           settings: { ...createDefaultData().settings, ...(parsed.settings || {}) },
           clients: Array.isArray(parsed.clients) ? parsed.clients : createDefaultData().clients,
           catalog: Array.isArray(parsed.catalog) ? parsed.catalog : createDefaultData().catalog,
-          reports: Array.isArray(parsed.reports) ? parsed.reports : createDefaultData().reports
+          reports: Array.isArray(parsed.reports) ? parsed.reports : []
         };
-      } catch (err) {
-        console.warn('Fallback dati locali:', err);
+      } catch (_) {
         return createDefaultData();
       }
     }
@@ -878,14 +789,13 @@
       try {
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(db));
       } catch (err) {
-        console.warn('Errore salvataggio localStorage:', err);
+        showToast('Spazio locale pieno: riduci le foto allegate.', 'warn');
       }
     }
 
     function setSyncStatus(text, colorClass = 'bg-emerald-400') {
       document.getElementById('sync-status').textContent = text;
-      const dot = document.getElementById('sync-dot');
-      dot.className = `inline-block w-2 h-2 rounded-full ${colorClass}`;
+      document.getElementById('sync-dot').className = `inline-block w-2 h-2 rounded-full ${colorClass}`;
     }
 
     function guardWrite() {
@@ -897,34 +807,18 @@
     }
 
     function applyRoleUI() {
-      const demoBadge = document.getElementById('demo-badge');
-      const demoBanner = document.getElementById('demo-banner');
-      const exitDemoBtn = document.getElementById('exit-demo-btn');
-      const logoutBtn = document.getElementById('logout-btn');
-      const headerNewBtn = document.getElementById('header-new-btn');
-      const addClientBtn = document.getElementById('add-client-btn');
-      const importClientsCsvLabel = document.getElementById('import-clients-csv-label');
-      const importCatalogCsvLabel = document.getElementById('import-catalog-csv-label');
-      const saveSettingsBtn = document.getElementById('save-settings-btn');
-      const addCatalogBtn = document.getElementById('add-catalog-btn');
-      const importJsonLabel = document.getElementById('import-json-label');
+      const demo = isDemoMode;
+      ['demo-badge', 'demo-banner', 'exit-demo-btn'].forEach(id => document.getElementById(id).classList.toggle('hidden', !demo));
+      document.getElementById('logout-btn').classList.toggle('hidden', demo);
+      ['header-new-btn', 'add-client-btn', 'import-clients-csv-label', 'import-catalog-csv-label', 'import-json-label']
+        .forEach(id => document.getElementById(id).classList.toggle('hidden', demo));
+      ['save-settings-btn', 'add-catalog-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        el.disabled = demo;
+        el.classList.toggle('opacity-50', demo);
+      });
 
-      demoBadge.classList.toggle('hidden', !isDemoMode);
-      demoBanner.classList.toggle('hidden', !isDemoMode);
-      exitDemoBtn.classList.toggle('hidden', !isDemoMode);
-      logoutBtn.classList.toggle('hidden', isDemoMode);
-
-      headerNewBtn.classList.toggle('hidden', isDemoMode);
-      addClientBtn.classList.toggle('hidden', isDemoMode);
-      importClientsCsvLabel.classList.toggle('hidden', isDemoMode);
-      importCatalogCsvLabel.classList.toggle('hidden', isDemoMode);
-      saveSettingsBtn.disabled = isDemoMode;
-      saveSettingsBtn.classList.toggle('opacity-50', isDemoMode);
-      addCatalogBtn.disabled = isDemoMode;
-      addCatalogBtn.classList.toggle('opacity-50', isDemoMode);
-      importJsonLabel.classList.toggle('hidden', isDemoMode);
-
-      if (isDemoMode) {
+      if (demo) {
         document.getElementById('current-user-label').textContent = 'Ospite Demo';
         setSyncStatus('Demo locale (sola lettura)', 'bg-amber-400');
       } else if (currentUser) {
@@ -969,7 +863,7 @@
       const tech = document.getElementById('auth-technician').value;
       const errEl = document.getElementById('auth-error');
       errEl.classList.add('hidden');
-
+      localStorage.setItem(TECH_PREF_KEY, tech);
       isDemoMode = false;
 
       if (!firebaseEnabled || !firebaseAuth) {
@@ -999,11 +893,7 @@
 
     async function handleLogout() {
       if (firebaseEnabled && firebaseAuth) {
-        try {
-          await firebaseFns.signOut(firebaseAuth);
-        } catch (err) {
-          console.warn(err);
-        }
+        try { await firebaseFns.signOut(firebaseAuth); } catch (_) {}
       }
       currentUser = null;
       isDemoMode = false;
@@ -1011,7 +901,6 @@
     }
 
     function enterDemoMode() {
-      // Isola completamente la Demo da Firestore e da eventuali eventi tardivi di Auth
       stopFirestoreListeners();
       isDemoMode = true;
       currentUser = { email: 'demo@assistenzapalombi.it', tech: 'Jacopo Baleani', uid: 'demo' };
@@ -1031,9 +920,7 @@
     }
 
     function stopFirestoreListeners() {
-      firestoreUnsubs.forEach(fn => {
-        try { fn(); } catch (_) {}
-      });
+      firestoreUnsubs.forEach(fn => { try { fn(); } catch (_) {} });
       firestoreUnsubs = [];
     }
 
@@ -1041,49 +928,41 @@
       if (isDemoMode || !firebaseEnabled || !firebaseDb || !firebaseFns) return;
       stopFirestoreListeners();
       const { collection, doc, onSnapshot, setDoc } = firebaseFns;
-
       const basePath = `artifacts/${APP_ID}/public/data`;
-      const reportsRef = collection(firebaseDb, `${basePath}/reports`);
-      const clientsRef = collection(firebaseDb, `${basePath}/clients`);
-      const catalogRef = collection(firebaseDb, `${basePath}/catalog`);
-      const settingsDoc = doc(firebaseDb, `${basePath}/settings/main`);
 
-      firestoreUnsubs.push(onSnapshot(reportsRef, snap => {
+      firestoreUnsubs.push(onSnapshot(collection(firebaseDb, `${basePath}/reports`), snap => {
         if (isDemoMode) return;
         const list = [];
         snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-        if (list.length > 0) {
-          db.reports = list;
-          saveLocalData();
-          renderInterventi();
-        }
+        list.sort((a, b) => String(b.updatedAt || b.data || '').localeCompare(String(a.updatedAt || a.data || '')));
+        db.reports = list;
+        saveLocalData();
+        renderInterventi();
+        setSyncStatus('Cloud sincronizzato', 'bg-emerald-400');
       }, err => {
-        console.warn('Firestore reports error:', err);
-        setSyncStatus('Fallback locale', 'bg-amber-400');
+        setSyncStatus('Errore lettura cloud', 'bg-red-400');
+        showToast(`Firestore lettura: ${err.code || err.message}`, 'error');
       }));
 
-      firestoreUnsubs.push(onSnapshot(clientsRef, snap => {
-        if (isDemoMode) return;
+      firestoreUnsubs.push(onSnapshot(collection(firebaseDb, `${basePath}/clients`), snap => {
+        if (isDemoMode || snap.empty) return;
         const list = [];
         snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-        if (list.length > 0) {
-          db.clients = list;
-          saveLocalData();
-          renderClients();
-        }
+        db.clients = list;
+        saveLocalData();
+        renderClients();
       }, () => {}));
 
-      firestoreUnsubs.push(onSnapshot(catalogRef, snap => {
-        if (isDemoMode) return;
+      firestoreUnsubs.push(onSnapshot(collection(firebaseDb, `${basePath}/catalog`), snap => {
+        if (isDemoMode || snap.empty) return;
         const list = [];
         snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-        if (list.length > 0) {
-          db.catalog = list;
-          saveLocalData();
-          renderCatalog();
-        }
+        db.catalog = list;
+        saveLocalData();
+        renderCatalog();
       }, () => {}));
 
+      const settingsDoc = doc(firebaseDb, `${basePath}/settings/main`);
       firestoreUnsubs.push(onSnapshot(settingsDoc, snap => {
         if (isDemoMode) return;
         if (snap.exists()) {
@@ -1091,244 +970,97 @@
           saveLocalData();
           fillSettingsForm();
         } else {
-          setDoc(settingsDoc, db.settings).catch(() => {});
+          setDoc(settingsDoc, stripUndefined(db.settings)).catch(() => {});
         }
       }, () => {}));
     }
 
     async function persistDoc(subCollection, id, payload) {
-      if (!guardWrite()) return;
+      if (!guardWrite()) return false;
       saveLocalData();
-      if (!firebaseEnabled || !firebaseDb || !firebaseFns) return;
+      if (!firebaseEnabled || !firebaseDb || !firebaseFns) return true;
       setSyncStatus('Salvataggio...', 'bg-sky-400');
       try {
         const { doc, setDoc } = firebaseFns;
+        const cleanPayload = stripUndefined({
+          ...payload,
+          updatedAt: new Date().toISOString(),
+          updatedBy: currentUser?.email || ''
+        });
         const ref = doc(firebaseDb, `artifacts/${APP_ID}/public/data/${subCollection}/${id}`);
-        await setDoc(ref, payload, { merge: true });
+        await setDoc(ref, cleanPayload, { merge: true });
         setSyncStatus('Cloud sincronizzato', 'bg-emerald-400');
+        return true;
       } catch (err) {
-        console.warn('Errore scrittura Firestore:', err);
-        setSyncStatus('Locale (errore cloud)', 'bg-amber-400');
+        setSyncStatus('Errore salvataggio cloud', 'bg-red-400');
+        showToast(`Cloud non salvato (${err.code || 'errore'}): ${err.message}`, 'error');
+        return false;
       }
     }
 
     async function removeDoc(subCollection, id) {
-      if (!guardWrite()) return;
+      if (!guardWrite()) return false;
       saveLocalData();
-      if (!firebaseEnabled || !firebaseDb || !firebaseFns) return;
+      if (!firebaseEnabled || !firebaseDb || !firebaseFns) return true;
       try {
         const { doc, deleteDoc } = firebaseFns;
         await deleteDoc(doc(firebaseDb, `artifacts/${APP_ID}/public/data/${subCollection}/${id}`));
-      } catch (err) {
-        console.warn('Errore eliminazione Firestore:', err);
-      }
-    }
-
-    function switchTab(tab) {
-      ['dashboard', 'clients', 'settings'].forEach(name => {
-        document.getElementById(`tab-${name}`).classList.toggle('hidden', name !== tab);
-      });
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        const active = btn.dataset.tab === tab;
-        btn.className = active
-          ? 'nav-tab px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white whitespace-nowrap transition'
-          : 'nav-tab px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 whitespace-nowrap transition';
-      });
-      if (tab === 'clients') renderClients();
-      if (tab === 'settings') {
-        fillSettingsForm();
-        renderCatalog();
-      }
-      lucide.createIcons();
-    }
-
-    function renderAll() {
-      renderInterventi();
-      renderClients();
-      fillSettingsForm();
-      renderCatalog();
-    }
-
-    function renderInterventi() {
-      const q = (document.getElementById('filter-search')?.value || '').toLowerCase().trim();
-      const status = document.getElementById('filter-status')?.value || '';
-      const tech = document.getElementById('filter-tech')?.value || '';
-
-      const reports = db.reports || [];
-      const total = reports.length;
-      const openCount = reports.filter(r => r.stato !== 'Chiuso').length;
-      const closedCount = reports.filter(r => r.stato === 'Chiuso').length;
-      const revenue = reports.reduce((sum, r) => sum + calcReportTotals(r).totale, 0);
-
-      document.getElementById('kpi-total').textContent = String(total);
-      document.getElementById('kpi-open').textContent = String(openCount);
-      document.getElementById('kpi-closed').textContent = String(closedCount);
-      document.getElementById('kpi-revenue').textContent = formatEuro(revenue);
-
-      const filtered = reports.filter(r => {
-        if (status && r.stato !== status) return false;
-        if (tech && r.tecnico !== tech) return false;
-        if (q) {
-          const hay = `${r.numero} ${r.clienteNome} ${r.macchinaModello} ${r.macchinaSn} ${r.tecnico}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
         return true;
-      });
+      } catch (err) {
+        showToast(`Errore eliminazione cloud: ${err.code || err.message}`, 'error');
+        return false;
+      }
+    }
 
-      const listEl = document.getElementById('reports-list');
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-sm text-slate-500 border border-slate-200">Nessun rapportino trovato.</div>`;
+    function compressImageFile(file, maxWidth = 1024, quality = 0.72) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round((img.width || maxWidth) * scale);
+            canvas.height = Math.round((img.height || maxWidth) * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(reader.result);
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoUpload(e) {
+      if (!guardWrite()) return;
+      const files = Array.from(e.target.files || []).slice(0, 4);
+      for (const file of files) {
+        const compressed = await compressImageFile(file);
+        draftPhotos.push(compressed);
+      }
+      renderDraftPhotos();
+      e.target.value = '';
+    }
+
+    function renderDraftPhotos() {
+      const el = document.getElementById('rep-foto-preview');
+      if (!draftPhotos.length) {
+        el.innerHTML = '<div class="col-span-2 text-xs text-slate-400 italic">Nessuna foto</div>';
         return;
       }
-
-      const statusBadge = {
-        'Chiuso': 'bg-emerald-100 text-emerald-800',
-        'In corso': 'bg-amber-100 text-amber-800',
-        'Da fare': 'bg-slate-100 text-slate-700'
-      };
-
-      listEl.innerHTML = filtered.map(r => {
-        const t = calcReportTotals(r);
-        const editBtns = isDemoMode ? '' : `
-          <button type="button" onclick="editReport('${r.id}')" title="Modifica" class="p-2 rounded-xl bg-slate-100 hover:bg-amber-50 text-slate-700 hover:text-amber-700 transition">
-            <i data-lucide="pencil" class="w-4 h-4"></i>
-          </button>
-          <button type="button" onclick="deleteReport('${r.id}')" title="Elimina" class="p-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-700 transition">
-            <i data-lucide="trash-2" class="w-4 h-4"></i>
-          </button>
-        `;
-        return `
-          <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between gap-4">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-mono font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-lg">${r.numero || 'INT'}</span>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${statusBadge[r.stato] || 'bg-slate-100 text-slate-700'}">${r.stato}</span>
-              </div>
-              <div>
-                <h3 class="font-bold text-slate-900 text-base leading-snug">${r.clienteNome}</h3>
-                <p class="text-xs text-slate-500">${r.macchinaCat || ''} ${r.macchinaModello ? '• ' + r.macchinaModello : ''}</p>
-              </div>
-              <p class="text-xs text-slate-600 line-clamp-2">${r.descrizione || 'Nessuna descrizione.'}</p>
-              <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
-                <span>${formatDateIT(r.data)}</span>
-                <span>•</span>
-                <span class="font-semibold text-slate-700">${r.tecnico}</span>
-                ${r.dirittoAttivo ? '<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">Diritto chiamata</span>' : ''}
-                ${(r.foto && r.foto.length) ? `<span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 font-semibold">${r.foto.length} foto</span>` : ''}
-              </div>
-            </div>
-
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-              <div class="text-sm font-extrabold text-slate-900">${formatEuro(t.totale)}</div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="openDetailModal('${r.id}')" class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold flex items-center gap-1 transition">
-                  <i data-lucide="eye" class="w-4 h-4"></i> Apri
-                </button>
-                <button type="button" onclick="openPrintPreview('${r.id}')" title="PDF / Stampa" class="p-2 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 transition">
-                  <i data-lucide="printer" class="w-4 h-4"></i>
-                </button>
-                ${editBtns}
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-      lucide.createIcons();
+      el.innerHTML = draftPhotos.map((src, idx) => `
+        <div class="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
+          <img src="${src}" class="w-full h-24 object-cover" />
+          <button type="button" onclick="removeDraftPhoto(${idx})" class="absolute top-1 right-1 bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">×</button>
+        </div>
+      `).join('');
     }
 
-    function openDetailModal(id) {
-      const r = db.reports.find(x => x.id === id);
-      if (!r) return;
-      const t = calcReportTotals(r);
-
-      document.getElementById('detail-numero').textContent = r.numero || 'INT';
-      document.getElementById('detail-stato').textContent = r.stato;
-      document.getElementById('detail-cliente').textContent = r.clienteNome;
-
-      const editBtn = document.getElementById('detail-edit-btn');
-      editBtn.classList.toggle('hidden', isDemoMode);
-      editBtn.onclick = () => { closeDetailModal(); editReport(r.id); };
-      document.getElementById('detail-pdf-btn').onclick = () => { closeDetailModal(); openPrintPreview(r.id); };
-
-      const ricambiRows = (r.ricambi || []).map(item =>
-        `<div class="flex justify-between text-xs py-1.5 border-b border-slate-100">
-          <span>${item.nome} <strong class="text-slate-500">×${item.qty}</strong></span>
-          <span class="font-semibold">${formatEuro((Number(item.qty) || 0) * (Number(item.prezzo) || 0))}</span>
-        </div>`
-      ).join('');
-
-      const photosHtml = (r.foto && r.foto.length)
-        ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            ${r.foto.map((src, idx) => `
-              <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
-                <img src="${src}" alt="Foto intervento ${idx + 1}" class="w-full h-48 object-cover" />
-              </figure>
-            `).join('')}
-          </div>`
-        : `<div class="text-xs text-slate-400 italic py-4 text-center border border-dashed border-slate-200 rounded-xl">Nessuna foto allegata.</div>`;
-
-      document.getElementById('detail-body').innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
-          <div class="space-y-1">
-            <div class="font-bold uppercase text-slate-400 text-[10px]">Intervento &amp; Tecnico</div>
-            <div class="text-sm font-bold text-slate-900">${r.tipo || 'Intervento'}</div>
-            <div>Data: <strong>${formatDateIT(r.data)}</strong> ${r.ora ? '• ' + r.ora : ''}</div>
-            <div>Tecnico: <strong>${r.tecnico}</strong></div>
-          </div>
-          <div class="space-y-1">
-            <div class="font-bold uppercase text-slate-400 text-[10px]">Apparecchiatura &amp; Contatti</div>
-            <div class="text-sm font-bold text-slate-900">${r.macchinaCat || ''} — ${r.macchinaModello || '-'}</div>
-            <div class="font-mono">Matricola: ${r.macchinaSn || 'N/D'}</div>
-            <div>${r.clienteIndirizzo || ''} ${r.clienteTel ? '• ' + r.clienteTel : ''}</div>
-          </div>
-        </div>
-
-        <div class="space-y-1.5">
-          <h4 class="text-xs font-bold uppercase text-slate-500">Descrizione / Attività svolta</h4>
-          <p class="text-sm bg-white p-3.5 rounded-xl border border-slate-200 whitespace-pre-line">${r.descrizione || 'Nessuna nota.'}</p>
-        </div>
-
-        <div class="space-y-2">
-          <h4 class="text-xs font-bold uppercase text-slate-500">Foto intervento (${(r.foto || []).length})</h4>
-          ${photosHtml}
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
-          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5 text-xs">
-            <h4 class="font-bold uppercase text-slate-500 text-[10px] mb-1">Riepilogo Costi</h4>
-            ${r.dirittoAttivo ? `<div class="flex justify-between"><span>Diritto di chiamata</span><span class="font-semibold">${formatEuro(r.dirittoImporto)}</span></div>` : ''}
-            <div class="flex justify-between"><span>Manodopera (${r.ore} h × ${formatEuro(r.tariffa)})</span><span class="font-semibold">${formatEuro(t.manodopera)}</span></div>
-            ${ricambiRows}
-            <div class="flex justify-between pt-2 border-t border-slate-200 font-bold text-sm text-blue-700">
-              <span>Totale (IVA ${t.ivaRate}%)</span>
-              <span>${formatEuro(t.totale)}</span>
-            </div>
-          </div>
-          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
-            <h4 class="font-bold uppercase text-slate-500 text-[10px] mb-2">Firma Cliente</h4>
-            <div class="h-28 bg-white rounded-xl border border-slate-200 flex items-center justify-center p-2">
-              ${r.firma ? `<img src="${r.firma}" alt="Firma cliente" class="max-h-24 object-contain" />` : '<span class="text-slate-400 italic">Firma non presente</span>'}
-            </div>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('detail-modal').classList.remove('hidden');
-      lucide.createIcons();
-    }
-
-    function closeDetailModal() {
-      document.getElementById('detail-modal').classList.add('hidden');
-    }
-
-    function populateClientAndCatalogSelects() {
-      const clientSel = document.getElementById('rep-client-select');
-      clientSel.innerHTML = '<option value="">-- Seleziona cliente --</option>' +
-        (db.clients || []).map(c => `<option value="${c.id}">${c.nome}</option>`).join('');
-
-      const listinoSel = document.getElementById('rep-listino-select');
-      listinoSel.innerHTML = '<option value="">-- Aggiungi da listino --</option>' +
-        (db.catalog || []).map(k => `<option value="${k.id}">${k.nome} (${formatEuro(k.prezzo)})</option>`).join('');
+    function removeDraftPhoto(idx) {
+      draftPhotos.splice(idx, 1);
+      renderDraftPhotos();
     }
 
     function initSignaturePad() {
@@ -1341,17 +1073,17 @@
 
       const getPos = (evt) => {
         const rect = canvas.getBoundingClientRect();
-        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
-        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        const t = evt.touches ? evt.touches[0] : evt;
         return {
-          x: ((clientX - rect.left) / rect.width) * canvas.width,
-          y: ((clientY - rect.top) / rect.height) * canvas.height
+          x: ((t.clientX - rect.left) / rect.width) * canvas.width,
+          y: ((t.clientY - rect.top) / rect.height) * canvas.height
         };
       };
 
       const start = (evt) => {
         evt.preventDefault();
         isDrawing = true;
+        hasSignatureDrawn = true;
         const p = getPos(evt);
         ctx.beginPath();
         ctx.moveTo(p.x, p.y);
@@ -1377,6 +1109,7 @@
     function clearSignature() {
       const canvas = document.getElementById('signature-canvas');
       canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+      hasSignatureDrawn = false;
     }
 
     function drawSignatureOnCanvas(dataUri) {
@@ -1385,7 +1118,10 @@
       const canvas = document.getElementById('signature-canvas');
       const ctx = canvas.getContext('2d');
       const img = new Image();
-      img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      img.onload = () => {
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        hasSignatureDrawn = true;
+      };
       img.src = dataUri;
     }
 
@@ -1393,7 +1129,6 @@
       if (!guardWrite()) return;
       populateClientAndCatalogSelects();
       initSignaturePad();
-
       const nextNum = `INT-${new Date().getFullYear()}-${String((db.reports?.length || 0) + 1).padStart(3, '0')}`;
       document.getElementById('report-modal-title').textContent = 'Nuovo Rapportino';
       document.getElementById('rep-id').value = '';
@@ -1403,25 +1138,18 @@
       document.getElementById('rep-stato').value = 'In corso';
       document.getElementById('rep-tecnico').value = currentUser?.tech || TECHNICIANS[0];
       document.getElementById('rep-tipo').value = 'Manutenzione ordinaria';
-      document.getElementById('rep-cliente-nome').value = '';
-      document.getElementById('rep-cliente-indirizzo').value = '';
-      document.getElementById('rep-cliente-tel').value = '';
-      document.getElementById('rep-cliente-email').value = '';
+      ['rep-cliente-nome', 'rep-cliente-indirizzo', 'rep-cliente-tel', 'rep-cliente-email', 'rep-macchina-modello', 'rep-macchina-sn', 'rep-descrizione']
+        .forEach(id => { document.getElementById(id).value = ''; });
       document.getElementById('rep-macchina-cat').value = 'Autoclave';
-      document.getElementById('rep-macchina-modello').value = '';
-      document.getElementById('rep-macchina-sn').value = '';
-      document.getElementById('rep-descrizione').value = '';
       document.getElementById('rep-diritto-attivo').checked = true;
       document.getElementById('rep-diritto-importo').value = db.settings.callFeeDefault ?? 60;
       document.getElementById('rep-ore').value = 1;
       document.getElementById('rep-tariffa').value = db.settings.hourlyRateDefault ?? 60;
       document.getElementById('rep-ricambi-rows').innerHTML = '';
-
       draftPhotos = [];
       renderDraftPhotos();
       clearSignature();
       recalcTotals();
-
       document.getElementById('report-modal').classList.remove('hidden');
     }
 
@@ -1429,10 +1157,8 @@
       if (!guardWrite()) return;
       const r = db.reports.find(x => x.id === id);
       if (!r) return;
-
       populateClientAndCatalogSelects();
       initSignaturePad();
-
       document.getElementById('report-modal-title').textContent = `Modifica ${r.numero}`;
       document.getElementById('rep-id').value = r.id;
       document.getElementById('rep-numero').value = r.numero;
@@ -1453,117 +1179,27 @@
       document.getElementById('rep-diritto-importo').value = r.dirittoImporto ?? 60;
       document.getElementById('rep-ore').value = r.ore ?? 0;
       document.getElementById('rep-tariffa').value = r.tariffa ?? 60;
-
       const rowsEl = document.getElementById('rep-ricambi-rows');
       rowsEl.innerHTML = '';
       (r.ricambi || []).forEach(item => addEmptyRicambioRow(item.nome, item.qty, item.prezzo));
-
       draftPhotos = Array.isArray(r.foto) ? [...r.foto] : [];
       renderDraftPhotos();
       drawSignatureOnCanvas(r.firma);
       recalcTotals();
-
       document.getElementById('report-modal').classList.remove('hidden');
-    }
-
-    function closeReportModal() {
-      document.getElementById('report-modal').classList.add('hidden');
-    }
-
-    function autofillClient() {
-      const id = document.getElementById('rep-client-select').value;
-      const c = (db.clients || []).find(x => x.id === id);
-      if (!c) return;
-      document.getElementById('rep-cliente-nome').value = c.nome;
-      document.getElementById('rep-cliente-indirizzo').value = c.indirizzo || '';
-      document.getElementById('rep-cliente-tel').value = c.tel || '';
-      document.getElementById('rep-cliente-email').value = c.email || '';
-    }
-
-    function addEmptyRicambioRow(nome = '', qty = 1, prezzo = 0) {
-      const div = document.createElement('div');
-      div.className = 'ricambio-row grid grid-cols-12 gap-2 items-center';
-      div.innerHTML = `
-        <input type="text" value="${nome}" placeholder="Articolo" oninput="recalcTotals()" class="ric-nome col-span-6 px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
-        <input type="number" value="${qty}" min="1" step="1" oninput="recalcTotals()" class="ric-qty col-span-2 px-2 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
-        <input type="number" value="${prezzo}" min="0" step="0.5" oninput="recalcTotals()" class="ric-prezzo col-span-3 px-2 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
-        <button type="button" onclick="this.parentElement.remove(); recalcTotals();" class="col-span-1 text-red-600 font-bold text-xs">×</button>
-      `;
-      document.getElementById('rep-ricambi-rows').appendChild(div);
-      recalcTotals();
-    }
-
-    function addRicambioFromListino() {
-      const id = document.getElementById('rep-listino-select').value;
-      const item = (db.catalog || []).find(x => x.id === id);
-      if (!item) return;
-      addEmptyRicambioRow(item.nome, 1, item.prezzo);
-    }
-
-    function getFormRicambi() {
-      return Array.from(document.querySelectorAll('#rep-ricambi-rows .ricambio-row')).map(row => ({
-        nome: row.querySelector('.ric-nome').value.trim() || 'Ricambio',
-        qty: Number(row.querySelector('.ric-qty').value) || 1,
-        prezzo: Number(row.querySelector('.ric-prezzo').value) || 0
-      }));
-    }
-
-    function recalcTotals() {
-      const temp = {
-        dirittoAttivo: document.getElementById('rep-diritto-attivo').checked,
-        dirittoImporto: Number(document.getElementById('rep-diritto-importo').value) || 0,
-        ore: Number(document.getElementById('rep-ore').value) || 0,
-        tariffa: Number(document.getElementById('rep-tariffa').value) || 0,
-        ricambi: getFormRicambi()
-      };
-      const t = calcReportTotals(temp);
-      document.getElementById('rep-totals-summary').innerHTML = `
-        <span>Imponibile: ${formatEuro(t.imponibile)}</span>
-        <span>IVA ${t.ivaRate}%: ${formatEuro(t.iva)}</span>
-        <span class="text-blue-700">Totale: ${formatEuro(t.totale)}</span>
-      `;
-    }
-
-    function handlePhotoUpload(e) {
-      if (!guardWrite()) return;
-      const files = Array.from(e.target.files || []);
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          draftPhotos.push(reader.result);
-          renderDraftPhotos();
-        };
-        reader.readAsDataURL(file);
-      });
-      e.target.value = '';
-    }
-
-    function renderDraftPhotos() {
-      const el = document.getElementById('rep-foto-preview');
-      if (!draftPhotos.length) {
-        el.innerHTML = '<div class="col-span-2 text-xs text-slate-400 italic">Nessuna foto</div>';
-        return;
-      }
-      el.innerHTML = draftPhotos.map((src, idx) => `
-        <div class="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
-          <img src="${src}" class="w-full h-24 object-cover" />
-          <button type="button" onclick="removeDraftPhoto(${idx})" class="absolute top-1 right-1 bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">×</button>
-        </div>
-      `).join('');
-    }
-
-    function removeDraftPhoto(idx) {
-      draftPhotos.splice(idx, 1);
-      renderDraftPhotos();
     }
 
     async function saveReport(e) {
       e.preventDefault();
       if (!guardWrite()) return;
+      const btn = document.getElementById('report-save-btn');
+      btn.disabled = true;
 
       const existingId = document.getElementById('rep-id').value;
+      const existing = db.reports.find(x => x.id === existingId);
       const id = existingId || 'r-' + Date.now();
       const canvas = document.getElementById('signature-canvas');
+      const firma = hasSignatureDrawn ? canvas.toDataURL('image/png') : (existing?.firma || null);
 
       const record = {
         id,
@@ -1587,17 +1223,18 @@
         tariffa: Number(document.getElementById('rep-tariffa').value) || 0,
         ricambi: getFormRicambi(),
         foto: [...draftPhotos],
-        firma: canvas.toDataURL('image/png')
+        firma
       };
 
       const idx = db.reports.findIndex(x => x.id === id);
       if (idx >= 0) db.reports[idx] = record;
       else db.reports.unshift(record);
 
-      await persistDoc('reports', id, record);
+      const ok = await persistDoc('reports', id, record);
+      btn.disabled = false;
       closeReportModal();
       renderInterventi();
-      showToast('Rapportino salvato', 'success');
+      if (ok) showToast('Rapportino salvato e sincronizzato', 'success');
     }
 
     async function deleteReport(id) {
@@ -1608,131 +1245,202 @@
       showToast('Rapportino eliminato', 'info');
     }
 
+    function switchTab(tab) {
+      ['dashboard', 'clients', 'settings'].forEach(name => document.getElementById(`tab-${name}`).classList.toggle('hidden', name !== tab));
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'nav-tab px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white whitespace-nowrap transition'
+          : 'nav-tab px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 whitespace-nowrap transition';
+      });
+      if (tab === 'clients') renderClients();
+      if (tab === 'settings') { fillSettingsForm(); renderCatalog(); }
+      lucide.createIcons();
+    }
+
+    function renderAll() { renderInterventi(); renderClients(); fillSettingsForm(); renderCatalog(); }
+    function closeReportModal() { document.getElementById('report-modal').classList.add('hidden'); }
+    function closeDetailModal() { document.getElementById('detail-modal').classList.add('hidden'); }
+    function closePrintModal() { document.getElementById('print-modal').classList.add('hidden'); }
+    function openClientForm() { if (guardWrite()) document.getElementById('client-form-card').classList.remove('hidden'); }
+    function closeClientForm() { document.getElementById('client-form-card').classList.add('hidden'); }
+
+    function populateClientAndCatalogSelects() {
+      document.getElementById('rep-client-select').innerHTML = '<option value="">-- Seleziona cliente --</option>' +
+        (db.clients || []).map(c => `<option value="${c.id}">${c.nome}</option>`).join('');
+      document.getElementById('rep-listino-select').innerHTML = '<option value="">-- Aggiungi da listino --</option>' +
+        (db.catalog || []).map(k => `<option value="${k.id}">${k.nome} (${formatEuro(k.prezzo)})</option>`).join('');
+    }
+
+    function autofillClient() {
+      const c = (db.clients || []).find(x => x.id === document.getElementById('rep-client-select').value);
+      if (!c) return;
+      document.getElementById('rep-cliente-nome').value = c.nome;
+      document.getElementById('rep-cliente-indirizzo').value = c.indirizzo || '';
+      document.getElementById('rep-cliente-tel').value = c.tel || '';
+      document.getElementById('rep-cliente-email').value = c.email || '';
+    }
+
+    function addEmptyRicambioRow(nome = '', qty = 1, prezzo = 0) {
+      const div = document.createElement('div');
+      div.className = 'ricambio-row grid grid-cols-12 gap-2 items-center';
+      div.innerHTML = `
+        <input type="text" value="${nome}" placeholder="Articolo" oninput="recalcTotals()" class="ric-nome col-span-6 px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+        <input type="number" value="${qty}" min="1" step="1" oninput="recalcTotals()" class="ric-qty col-span-2 px-2 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+        <input type="number" value="${prezzo}" min="0" step="0.5" oninput="recalcTotals()" class="ric-prezzo col-span-3 px-2 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+        <button type="button" onclick="this.parentElement.remove(); recalcTotals();" class="col-span-1 text-red-600 font-bold text-xs">×</button>
+      `;
+      document.getElementById('rep-ricambi-rows').appendChild(div);
+      recalcTotals();
+    }
+
+    function addRicambioFromListino() {
+      const item = (db.catalog || []).find(x => x.id === document.getElementById('rep-listino-select').value);
+      if (item) addEmptyRicambioRow(item.nome, 1, item.prezzo);
+    }
+
+    function getFormRicambi() {
+      return Array.from(document.querySelectorAll('#rep-ricambi-rows .ricambio-row')).map(row => ({
+        nome: row.querySelector('.ric-nome').value.trim() || 'Ricambio',
+        qty: Number(row.querySelector('.ric-qty').value) || 1,
+        prezzo: Number(row.querySelector('.ric-prezzo').value) || 0
+      }));
+    }
+
+    function recalcTotals() {
+      const t = calcReportTotals({
+        dirittoAttivo: document.getElementById('rep-diritto-attivo').checked,
+        dirittoImporto: Number(document.getElementById('rep-diritto-importo').value) || 0,
+        ore: Number(document.getElementById('rep-ore').value) || 0,
+        tariffa: Number(document.getElementById('rep-tariffa').value) || 0,
+        ricambi: getFormRicambi()
+      });
+      document.getElementById('rep-totals-summary').innerHTML = `
+        <span>Imponibile: ${formatEuro(t.imponibile)}</span>
+        <span>IVA ${t.ivaRate}%: ${formatEuro(t.iva)}</span>
+        <span class="text-blue-700">Totale: ${formatEuro(t.totale)}</span>
+      `;
+    }
+
+    function renderInterventi() {
+      const q = (document.getElementById('filter-search')?.value || '').toLowerCase().trim();
+      const status = document.getElementById('filter-status')?.value || '';
+      const tech = document.getElementById('filter-tech')?.value || '';
+      const reports = db.reports || [];
+
+      document.getElementById('kpi-total').textContent = String(reports.length);
+      document.getElementById('kpi-open').textContent = String(reports.filter(r => r.stato !== 'Chiuso').length);
+      document.getElementById('kpi-closed').textContent = String(reports.filter(r => r.stato === 'Chiuso').length);
+      document.getElementById('kpi-revenue').textContent = formatEuro(reports.reduce((s, r) => s + calcReportTotals(r).totale, 0));
+
+      const filtered = reports.filter(r => {
+        if (status && r.stato !== status) return false;
+        if (tech && r.tecnico !== tech) return false;
+        if (q && !`${r.numero} ${r.clienteNome} ${r.macchinaModello} ${r.macchinaSn} ${r.tecnico}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById('reports-list');
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="col-span-full bg-white rounded-2xl p-8 text-center text-sm text-slate-500 border border-slate-200">Nessun rapportino trovato.</div>';
+        return;
+      }
+
+      const statusBadge = { 'Chiuso': 'bg-emerald-100 text-emerald-800', 'In corso': 'bg-amber-100 text-amber-800', 'Da fare': 'bg-slate-100 text-slate-700' };
+      listEl.innerHTML = filtered.map(r => {
+        const t = calcReportTotals(r);
+        const editBtns = isDemoMode ? '' : `
+          <button type="button" onclick="editReport('${r.id}')" title="Modifica" class="p-2 rounded-xl bg-slate-100 hover:bg-amber-50 text-slate-700 hover:text-amber-700 transition"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+          <button type="button" onclick="deleteReport('${r.id}')" title="Elimina" class="p-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-700 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        `;
+        return `
+          <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-mono font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-lg">${r.numero || 'INT'}</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${statusBadge[r.stato] || 'bg-slate-100 text-slate-700'}">${r.stato}</span>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base leading-snug">${r.clienteNome}</h3>
+                <p class="text-xs text-slate-500">${r.macchinaCat || ''} ${r.macchinaModello ? '• ' + r.macchinaModello : ''}</p>
+              </div>
+              <p class="text-xs text-slate-600 line-clamp-2">${r.descrizione || 'Nessuna descrizione.'}</p>
+              <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                <span>${formatDateIT(r.data)}</span><span>•</span><span class="font-semibold text-slate-700">${r.tecnico}</span>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div class="text-sm font-extrabold text-slate-900">${formatEuro(t.totale)}</div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openDetailModal('${r.id}')" class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold flex items-center gap-1 transition"><i data-lucide="eye" class="w-4 h-4"></i> Apri</button>
+                <button type="button" onclick="openPrintPreview('${r.id}')" title="PDF / Stampa" class="p-2 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 transition"><i data-lucide="printer" class="w-4 h-4"></i></button>
+                ${editBtns}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function openDetailModal(id) {
+      const r = db.reports.find(x => x.id === id);
+      if (!r) return;
+      const t = calcReportTotals(r);
+      document.getElementById('detail-numero').textContent = r.numero || 'INT';
+      document.getElementById('detail-stato').textContent = r.stato;
+      document.getElementById('detail-cliente').textContent = r.clienteNome;
+      const editBtn = document.getElementById('detail-edit-btn');
+      editBtn.classList.toggle('hidden', isDemoMode);
+      editBtn.onclick = () => { closeDetailModal(); editReport(r.id); };
+      document.getElementById('detail-pdf-btn').onclick = () => { closeDetailModal(); openPrintPreview(r.id); };
+      const photosHtml = (r.foto && r.foto.length)
+        ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${r.foto.map((src, i) => `<figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-900"><img src="${src}" alt="Foto ${i + 1}" class="w-full h-48 object-cover" /></figure>`).join('')}</div>`
+        : '<div class="text-xs text-slate-400 italic py-4 text-center border border-dashed border-slate-200 rounded-xl">Nessuna foto allegata.</div>';
+      document.getElementById('detail-body').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
+          <div><div class="font-bold uppercase text-slate-400 text-[10px]">Intervento</div><div class="text-sm font-bold">${r.tipo || 'Intervento'}</div><div>${formatDateIT(r.data)} • ${r.tecnico}</div></div>
+          <div><div class="font-bold uppercase text-slate-400 text-[10px]">Apparecchiatura</div><div class="text-sm font-bold">${r.macchinaCat || ''} ${r.macchinaModello || ''}</div><div class="font-mono">S/N: ${r.macchinaSn || 'N/D'}</div></div>
+        </div>
+        <p class="text-sm bg-white p-3.5 rounded-xl border border-slate-200 whitespace-pre-line">${r.descrizione || 'Nessuna nota.'}</p>
+        ${photosHtml}
+        <div class="flex justify-between items-center bg-slate-50 p-4 rounded-2xl border border-slate-200 text-sm font-bold text-blue-700">
+          <span>Totale (IVA ${t.ivaRate}%)</span><span>${formatEuro(t.totale)}</span>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
     function openPrintPreview(id) {
       const r = db.reports.find(x => x.id === id);
       if (!r) return;
       const t = calcReportTotals(r);
-
-      const ricambiRows = (r.ricambi || []).map(item => `
-        <tr>
-          <td class="border border-slate-200 px-3 py-1.5">${item.nome}</td>
-          <td class="border border-slate-200 px-3 py-1.5 text-center">${item.qty}</td>
-          <td class="border border-slate-200 px-3 py-1.5 text-right">${formatEuro(item.prezzo)}</td>
-          <td class="border border-slate-200 px-3 py-1.5 text-right">${formatEuro((Number(item.qty) || 0) * (Number(item.prezzo) || 0))}</td>
-        </tr>
-      `).join('');
-
       document.getElementById('print-area').innerHTML = `
-        <div class="flex flex-wrap justify-between gap-4 border-b border-slate-200 pb-4">
-          <div>
-            <h2 class="text-xl font-extrabold text-slate-900">${db.settings.company || 'Assistenza Palombi'}</h2>
-            <p class="text-xs text-slate-500">${db.settings.companyInfo || ''}</p>
-          </div>
-          <div class="text-right">
-            <div class="text-sm font-mono font-bold text-blue-700">${r.numero}</div>
-            <div class="text-xs text-slate-500">Data: ${formatDateIT(r.data)} • Stato: ${r.stato}</div>
-            <div class="text-xs text-slate-500">Tecnico: ${r.tecnico}</div>
-          </div>
+        <div class="flex justify-between border-b pb-4">
+          <div><h2 class="text-xl font-extrabold">${db.settings.company}</h2><p class="text-xs text-slate-500">${db.settings.companyInfo}</p></div>
+          <div class="text-right text-xs"><div class="font-mono font-bold text-blue-700">${r.numero}</div><div>${formatDateIT(r.data)} • ${r.tecnico}</div></div>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-            <div class="font-bold uppercase text-slate-400 text-[10px]">Cliente</div>
-            <div class="font-bold text-sm text-slate-900">${r.clienteNome}</div>
-            <div>${r.clienteIndirizzo || ''}</div>
-            <div>${r.clienteTel || ''} ${r.clienteEmail ? '• ' + r.clienteEmail : ''}</div>
-          </div>
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-            <div class="font-bold uppercase text-slate-400 text-[10px]">Apparecchiatura</div>
-            <div class="font-bold text-sm text-slate-900">${r.macchinaCat || ''} ${r.macchinaModello || ''}</div>
-            <div class="font-mono">Matricola: ${r.macchinaSn || 'N/D'}</div>
-            <div>Tipo: ${r.tipo || ''}</div>
-          </div>
-        </div>
-
-        <div class="text-sm border border-slate-200 rounded-xl p-3 whitespace-pre-line">${r.descrizione || 'Nessuna nota.'}</div>
-
-        ${(r.foto && r.foto.length) ? `
-          <div class="space-y-1.5">
-            <div class="text-[10px] font-bold uppercase text-slate-500">Documentazione fotografica</div>
-            <div class="grid grid-cols-2 gap-3">
-              ${r.foto.map((src, i) => `<img src="${src}" alt="Foto ${i + 1}" class="w-full h-40 object-cover rounded-lg border border-slate-200" />`).join('')}
-            </div>
-          </div>
-        ` : ''}
-
-        <table class="w-full text-xs border-collapse">
-          <thead>
-            <tr class="bg-slate-100">
-              <th class="border border-slate-200 px-3 py-1.5 text-left">Voce</th>
-              <th class="border border-slate-200 px-3 py-1.5 text-center">Qtà</th>
-              <th class="border border-slate-200 px-3 py-1.5 text-right">Unitario</th>
-              <th class="border border-slate-200 px-3 py-1.5 text-right">Importo</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${r.dirittoAttivo ? `<tr><td class="border border-slate-200 px-3 py-1.5">Diritto di chiamata</td><td class="border border-slate-200 px-3 py-1.5 text-center">1</td><td class="border border-slate-200 px-3 py-1.5 text-right">${formatEuro(r.dirittoImporto)}</td><td class="border border-slate-200 px-3 py-1.5 text-right">${formatEuro(r.dirittoImporto)}</td></tr>` : ''}
-            <tr><td class="border border-slate-200 px-3 py-1.5">Manodopera tecnica</td><td class="border border-slate-200 px-3 py-1.5 text-center">${r.ore} h</td><td class="border border-slate-200 px-3 py-1.5 text-right">${formatEuro(r.tariffa)}</td><td class="border border-slate-200 px-3 py-1.5 text-right">${formatEuro(t.manodopera)}</td></tr>
-            ${ricambiRows}
-          </tbody>
-        </table>
-
-        <div class="flex flex-wrap justify-between items-end gap-4 pt-2">
-          <div class="text-xs">
-            <div class="font-bold uppercase text-slate-400 text-[10px] mb-1">Firma Cliente</div>
-            ${r.firma ? `<img src="${r.firma}" class="h-20 border border-slate-200 rounded-lg p-1 bg-white" />` : '<span class="italic text-slate-400">Non presente</span>'}
-          </div>
-          <div class="text-right text-xs space-y-1">
-            <div>Imponibile: <strong>${formatEuro(t.imponibile)}</strong></div>
-            <div>IVA (${t.ivaRate}%): <strong>${formatEuro(t.iva)}</strong></div>
-            <div class="text-base font-extrabold text-blue-700">Totale: ${formatEuro(t.totale)}</div>
-          </div>
-        </div>
-
-        <div class="pt-3 border-t border-slate-200 text-[11px] text-slate-500 space-y-1">
-          <div>${db.settings.fiscalNotes || 'Tutti gli importi del listino sono IVA esclusa. Pagamenti: bonifico, POS e contanti.'}</div>
-          <div>Recapiti tecnici: Stefano Palombi 3356880856 • Jacopo Baleani 3455886221 • Stefano Rosone 3385445442</div>
+        <div class="text-xs"><strong>${r.clienteNome}</strong> — ${r.clienteIndirizzo || ''}</div>
+        <div class="text-sm border rounded-xl p-3 whitespace-pre-line">${r.descrizione || ''}</div>
+        <div class="flex justify-between items-end pt-2">
+          <div>${r.firma ? `<img src="${r.firma}" class="h-20 border rounded-lg p-1" />` : ''}</div>
+          <div class="text-right text-base font-extrabold text-blue-700">Totale: ${formatEuro(t.totale)}</div>
         </div>
       `;
       document.getElementById('print-modal').classList.remove('hidden');
     }
 
-    function closePrintModal() {
-      document.getElementById('print-modal').classList.add('hidden');
-    }
-
     function renderClients() {
       const el = document.getElementById('clients-list');
       const clients = db.clients || [];
-      if (!clients.length) {
-        el.innerHTML = '<div class="col-span-full bg-white rounded-2xl p-6 text-xs text-slate-500 border border-slate-200">Nessun cliente registrato.</div>';
-        return;
-      }
-      el.innerHTML = clients.map(c => {
-        const count = (db.reports || []).filter(r => r.clienteNome.toLowerCase() === c.nome.toLowerCase()).length;
-        const metaParts = [c.codice ? `Cod. ${c.codice}` : '', c.piva ? `P.IVA ${c.piva}` : ''].filter(Boolean);
-        const locationParts = [c.indirizzo, c.cap, c.citta].filter(Boolean).join(' ');
-        return `
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-1.5">
-            <div class="flex items-start justify-between gap-2">
-              <h3 class="font-bold text-slate-900 text-sm">${c.nome}</h3>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">${count} int.</span>
-            </div>
-            ${metaParts.length ? `<p class="text-[11px] font-mono text-slate-500">${metaParts.join(' • ')}</p>` : ''}
-            <p class="text-xs text-slate-500">${locationParts}</p>
-            <p class="text-xs text-slate-600">${c.tel || ''} ${c.email ? '• ' + c.email : ''} ${c.pec ? '• PEC: ' + c.pec : ''}</p>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openClientForm() {
-      if (!guardWrite()) return;
-      document.getElementById('client-form-card').classList.remove('hidden');
-    }
-
-    function closeClientForm() {
-      document.getElementById('client-form-card').classList.add('hidden');
+      el.innerHTML = clients.length ? clients.map(c => `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-1">
+          <h3 class="font-bold text-slate-900 text-sm">${c.nome}</h3>
+          <p class="text-xs text-slate-500">${[c.indirizzo, c.cap, c.citta].filter(Boolean).join(' ')}</p>
+          <p class="text-xs text-slate-600">${c.tel || ''} ${c.email ? '• ' + c.email : ''}</p>
+        </div>
+      `).join('') : '<div class="col-span-full bg-white rounded-2xl p-6 text-xs text-slate-500 border border-slate-200">Nessun cliente registrato.</div>';
     }
 
     async function saveNewClient() {
@@ -1740,18 +1448,13 @@
       const nome = document.getElementById('new-client-name').value.trim();
       if (!nome) return showToast('Inserisci il nome del cliente.', 'warn');
       const client = {
-        id: 'c-' + Date.now(),
-        nome,
+        id: 'c-' + Date.now(), nome,
         indirizzo: document.getElementById('new-client-address').value.trim(),
         tel: document.getElementById('new-client-phone').value.trim(),
         email: document.getElementById('new-client-email').value.trim()
       };
       db.clients.unshift(client);
       await persistDoc('clients', client.id, client);
-      document.getElementById('new-client-name').value = '';
-      document.getElementById('new-client-address').value = '';
-      document.getElementById('new-client-phone').value = '';
-      document.getElementById('new-client-email').value = '';
       closeClientForm();
       renderClients();
       showToast('Cliente salvato', 'success');
@@ -1761,7 +1464,7 @@
       document.getElementById('set-call-fee').value = db.settings.callFeeDefault ?? 60;
       document.getElementById('set-hourly-rate').value = db.settings.hourlyRateDefault ?? 60;
       document.getElementById('set-vat').value = db.settings.vatRate ?? 22;
-      document.getElementById('set-company').value = db.settings.company || 'Assistenza Palombi – Stefano Palombi';
+      document.getElementById('set-company').value = db.settings.company || '';
       document.getElementById('set-company-info').value = db.settings.companyInfo || '';
       document.getElementById('set-fiscal-notes').value = db.settings.fiscalNotes || '';
     }
@@ -1772,7 +1475,7 @@
         callFeeDefault: Number(document.getElementById('set-call-fee').value) || 0,
         hourlyRateDefault: Number(document.getElementById('set-hourly-rate').value) || 0,
         vatRate: Number(document.getElementById('set-vat').value) || 22,
-        company: document.getElementById('set-company').value.trim() || 'Assistenza Palombi – Stefano Palombi',
+        company: document.getElementById('set-company').value.trim(),
         companyInfo: document.getElementById('set-company-info').value.trim(),
         fiscalNotes: document.getElementById('set-fiscal-notes').value.trim()
       };
@@ -1784,30 +1487,15 @@
     function renderCatalog() {
       const el = document.getElementById('catalog-list');
       const items = db.catalog || [];
-      if (!items.length) {
-        el.innerHTML = '<div class="py-4 text-xs text-slate-400 italic">Nessun articolo a listino.</div>';
-        return;
-      }
-      el.innerHTML = items.map(item => {
-        const details = [
-          item.codice ? `Cod. ${item.codice}` : '',
-          item.unita || '',
-          typeof item.giacenza === 'number' && !Number.isNaN(item.giacenza) ? `Giac. ${item.giacenza}` : '',
-          item.iva ? `IVA ${item.iva}%` : ''
-        ].filter(Boolean).join(' • ');
-        return `
-          <div class="py-2.5 flex items-center justify-between gap-3 text-sm">
-            <div>
-              <div class="font-medium text-slate-800">${item.nome}</div>
-              ${details ? `<div class="text-[11px] text-slate-500 font-mono">${details}</div>` : ''}
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="font-bold text-slate-900">${formatEuro(item.prezzo)}</span>
-              ${isDemoMode ? '' : `<button type="button" onclick="removeCatalogItem('${item.id}')" class="text-xs text-red-600 font-bold">Elimina</button>`}
-            </div>
+      el.innerHTML = items.length ? items.map(item => `
+        <div class="py-2.5 flex items-center justify-between gap-3 text-sm">
+          <div class="font-medium text-slate-800">${item.nome}</div>
+          <div class="flex items-center gap-3">
+            <span class="font-bold text-slate-900">${formatEuro(item.prezzo)}</span>
+            ${isDemoMode ? '' : `<button type="button" onclick="removeCatalogItem('${item.id}')" class="text-xs text-red-600 font-bold">Elimina</button>`}
           </div>
-        `;
-      }).join('');
+        </div>
+      `).join('') : '<div class="py-4 text-xs text-slate-400 italic">Nessun articolo a listino.</div>';
     }
 
     async function addCatalogItem() {
@@ -1833,31 +1521,20 @@
 
     function exportCSV() {
       const headers = ['Numero', 'Data', 'Tecnico', 'Stato', 'Cliente', 'Apparecchio', 'Matricola', 'DirittoChiamata', 'Ore', 'TotaleIVA'];
-      const rows = (db.reports || []).map(r => {
-        const t = calcReportTotals(r);
-        return [
-          r.numero, r.data, r.tecnico, r.stato, r.clienteNome,
-          r.macchinaModello, r.macchinaSn, r.dirittoAttivo ? r.dirittoImporto : 0,
-          r.ore, t.totale.toFixed(2)
-        ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';');
-      });
+      const rows = (db.reports || []).map(r => [r.numero, r.data, r.tecnico, r.stato, r.clienteNome, r.macchinaModello, r.macchinaSn, r.dirittoAttivo ? r.dirittoImporto : 0, r.ore, calcReportTotals(r).totale.toFixed(2)].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';'));
       const blob = new Blob([headers.join(';') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
+      a.href = URL.createObjectURL(blob);
       a.download = 'rapportini_assistenza_palombi.csv';
       a.click();
-      URL.revokeObjectURL(url);
     }
 
     function exportJSON() {
       const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
+      a.href = URL.createObjectURL(blob);
       a.download = 'backup_assistenza_palombi.json';
       a.click();
-      URL.revokeObjectURL(url);
     }
 
     function importJSON(e) {
@@ -1867,153 +1544,30 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(reader.result);
-          db = { ...createDefaultData(), ...parsed };
+          db = { ...createDefaultData(), ...JSON.parse(reader.result) };
           saveLocalData();
           renderAll();
           showToast('Backup JSON importato', 'success');
-        } catch (err) {
-          showToast('File JSON non valido', 'error');
-        }
+        } catch (_) { showToast('File JSON non valido', 'error'); }
       };
       reader.readAsText(file);
       e.target.value = '';
     }
 
-    // --- IMPORTATORE CSV DANEA EASYFATT ---
     let pendingCsvImport = null;
-
-    function detectCsvDelimiter(text) {
-      const sampleLines = text.split(/\r?\n/).filter(l => l.trim()).slice(0, 5);
-      let semi = 0;
-      let comma = 0;
-      for (const line of sampleLines) {
-        let inQuotes = false;
-        for (let i = 0; i < line.length; i++) {
-          const ch = line[i];
-          if (ch === '"') {
-            if (inQuotes && line[i + 1] === '"') i++;
-            else inQuotes = !inQuotes;
-          } else if (!inQuotes) {
-            if (ch === ';') semi++;
-            if (ch === ',') comma++;
-          }
-        }
-      }
-      return semi >= comma ? ';' : ',';
-    }
-
     function parseCsvText(rawText) {
       const clean = String(rawText || '').replace(/^\uFEFF/, '');
-      const delimiter = detectCsvDelimiter(clean);
-      const rows = [];
-      let row = [];
-      let field = '';
-      let inQuotes = false;
-
-      for (let i = 0; i < clean.length; i++) {
-        const ch = clean[i];
-        if (ch === '"') {
-          if (inQuotes && clean[i + 1] === '"') {
-            field += '"';
-            i++;
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if (ch === delimiter && !inQuotes) {
-          row.push(field.trim());
-          field = '';
-        } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
-          if (ch === '\r' && clean[i + 1] === '\n') i++;
-          row.push(field.trim());
-          if (row.some(c => c !== '')) rows.push(row);
-          row = [];
-          field = '';
-        } else {
-          field += ch;
-        }
-      }
-      if (field.length > 0 || row.length > 0) {
-        row.push(field.trim());
-        if (row.some(c => c !== '')) rows.push(row);
-      }
-
-      if (!rows.length) return { headers: [], records: [] };
-      const headers = rows[0].map(h => h.replace(/^"|"$/g, '').trim());
-      const records = rows.slice(1).map(cells => {
+      const delimiter = clean.includes(';') ? ';' : ',';
+      const lines = clean.split(/\r?\n/).filter(l => l.trim());
+      if (!lines.length) return { records: [] };
+      const headers = lines[0].split(delimiter).map(h => h.replace(/^"|"$/g, '').trim());
+      const records = lines.slice(1).map(line => {
+        const cols = line.split(delimiter).map(c => c.replace(/^"|"$/g, '').trim());
         const obj = {};
-        headers.forEach((h, idx) => {
-          obj[h] = (cells[idx] ?? '').trim();
-        });
+        headers.forEach((h, i) => { obj[h] = cols[i] ?? ''; });
         return obj;
       });
-      return { headers, records };
-    }
-
-    function normHeader(h) {
-      return String(h || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    }
-
-    function findField(record, aliases) {
-      const keys = Object.keys(record);
-      for (const alias of aliases) {
-        const target = normHeader(alias);
-        const found = keys.find(k => normHeader(k) === target);
-        if (found && record[found] !== '') return record[found];
-      }
-      for (const alias of aliases) {
-        const target = normHeader(alias);
-        const found = keys.find(k => normHeader(k).includes(target));
-        if (found && record[found] !== '') return record[found];
-      }
-      return '';
-    }
-
-    function parseItalianNumber(val) {
-      if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
-      const s = String(val || '').replace(/[€\s]/g, '').trim();
-      if (!s) return 0;
-      if (s.includes(',') && s.includes('.')) {
-        return Number(s.replace(/\./g, '').replace(',', '.')) || 0;
-      }
-      return Number(s.replace(',', '.')) || 0;
-    }
-
-    function isDuplicateClient(item) {
-      const cod = (item.codice || '').trim().toLowerCase();
-      const piva = (item.piva || '').replace(/[^a-z0-9]/gi, '').toLowerCase();
-      const nome = (item.nome || '').trim().toLowerCase();
-      return (db.clients || []).some(c => {
-        if (cod && (c.codice || '').trim().toLowerCase() === cod) return true;
-        if (piva && (c.piva || '').replace(/[^a-z0-9]/gi, '').toLowerCase() === piva) return true;
-        if (nome && (c.nome || '').trim().toLowerCase() === nome) return true;
-        return false;
-      });
-    }
-
-    function isDuplicateCatalog(item) {
-      const cod = (item.codice || '').trim().toLowerCase();
-      const nome = (item.nome || '').trim().toLowerCase();
-      return (db.catalog || []).some(k => {
-        if (cod && (k.codice || '').trim().toLowerCase() === cod) return true;
-        if (nome && (k.nome || '').trim().toLowerCase() === nome) return true;
-        return false;
-      });
-    }
-
-    function readFileAsUtf8(file, callback) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const text = String(reader.result || '');
-        if (text.includes('\uFFFD')) {
-          const fallbackReader = new FileReader();
-          fallbackReader.onload = () => callback(String(fallbackReader.result || ''));
-          fallbackReader.readAsText(file, 'windows-1252');
-        } else {
-          callback(text);
-        }
-      };
-      reader.readAsText(file, 'utf-8');
+      return { records };
     }
 
     function handleImportClientsCSV(e) {
@@ -2021,28 +1575,16 @@
       const file = e.target.files?.[0];
       e.target.value = '';
       if (!file) return;
-
-      readFileAsUtf8(file, text => {
-        const { records } = parseCsvText(text);
-        const mapped = records.map((rec, idx) => ({
-          id: `c-csv-${Date.now()}-${idx}`,
-          codice: findField(rec, ['codice', 'cod', 'codice cliente']),
-          nome: findField(rec, ['ragione sociale', 'ragionesociale', 'nome', 'denominazione', 'cliente', 'studio']),
-          piva: findField(rec, ['p.iva', 'piva', 'partita iva', 'partitaiva', 'cf', 'codice fiscale']),
-          indirizzo: findField(rec, ['indirizzo', 'via', 'indirizzo residenza', 'indirizzo sede']),
-          cap: findField(rec, ['cap']),
-          citta: findField(rec, ['citta', 'città', 'comune', 'localita', 'località']),
-          tel: findField(rec, ['telefono', 'tel', 'cellulare']),
-          email: findField(rec, ['email', 'e-mail', 'mail']),
-          pec: findField(rec, ['pec'])
-        })).filter(c => c.nome);
-
-        if (!mapped.length) {
-          return showToast('Nessun cliente valido trovato nel CSV Danea.', 'warn');
-        }
-        pendingCsvImport = { type: 'clients', items: mapped };
-        openCsvImportModal(`Importa Clienti / Studi (${file.name})`);
-      });
+      const reader = new FileReader();
+      reader.onload = () => {
+        const { records } = parseCsvText(reader.result);
+        const items = records.map((r, i) => ({ id: `c-csv-${Date.now()}-${i}`, nome: r['Ragione sociale'] || r['Nome'] || '', indirizzo: r['Indirizzo'] || '', tel: r['Telefono'] || '', email: r['Email'] || '' })).filter(x => x.nome);
+        pendingCsvImport = { type: 'clients', items };
+        document.getElementById('csv-import-title').textContent = `Importa Clienti (${file.name})`;
+        renderCsvPreviewTable();
+        document.getElementById('csv-import-modal').classList.remove('hidden');
+      };
+      reader.readAsText(file);
     }
 
     function handleImportCatalogCSV(e) {
@@ -2050,33 +1592,38 @@
       const file = e.target.files?.[0];
       e.target.value = '';
       if (!file) return;
-
-      readFileAsUtf8(file, text => {
-        const { records } = parseCsvText(text);
-        const mapped = records.map((rec, idx) => ({
-          id: `k-csv-${Date.now()}-${idx}`,
-          codice: findField(rec, ['codice', 'cod', 'codice articolo', 'sku']),
-          nome: findField(rec, ['descrizione', 'articolo', 'nome', 'prodotto', 'voce']),
-          unita: findField(rec, ['unita', 'unità', 'um', 'u.m.', 'unita di misura']),
-          prezzo: parseItalianNumber(findField(rec, ['prezzo vendita', 'prezzovendita', 'listino 1', 'listino1', 'prezzo', 'importo'])),
-          prezzoAcquisto: parseItalianNumber(findField(rec, ['prezzo acquisto', 'prezzoacquisto', 'costo', 'ultimo costo'])),
-          iva: parseItalianNumber(findField(rec, ['iva', 'aliquota', 'aliquota iva'])) || 22,
-          giacenza: parseItalianNumber(findField(rec, ['giacenza', 'qta', 'quantita', 'quantità', 'stock']))
-        })).filter(k => k.nome);
-
-        if (!mapped.length) {
-          return showToast('Nessun articolo valido trovato nel CSV Danea.', 'warn');
-        }
-        pendingCsvImport = { type: 'catalog', items: mapped };
-        openCsvImportModal(`Importa Magazzino / Listino (${file.name})`);
-      });
+      const reader = new FileReader();
+      reader.onload = () => {
+        const { records } = parseCsvText(reader.result);
+        const items = records.map((r, i) => ({ id: `k-csv-${Date.now()}-${i}`, nome: r['Descrizione'] || r['Nome'] || '', prezzo: Number(String(r['Prezzo vendita'] || r['Prezzo'] || '0').replace(',', '.')) || 0 })).filter(x => x.nome);
+        pendingCsvImport = { type: 'catalog', items };
+        document.getElementById('csv-import-title').textContent = `Importa Magazzino (${file.name})`;
+        renderCsvPreviewTable();
+        document.getElementById('csv-import-modal').classList.remove('hidden');
+      };
+      reader.readAsText(file);
     }
 
-    function openCsvImportModal(title) {
-      document.getElementById('csv-import-title').textContent = title;
-      document.getElementById('csv-skip-duplicates').checked = true;
-      renderCsvPreviewTable();
-      document.getElementById('csv-import-modal').classList.remove('hidden');
+    function renderCsvPreviewTable() {
+      if (!pendingCsvImport) return;
+      document.getElementById('csv-import-summary').innerHTML = `<div>Righe rilevate: <strong>${pendingCsvImport.items.length}</strong></div>`;
+      document.getElementById('csv-import-table').innerHTML = `<tbody>${pendingCsvImport.items.map(it => `<tr><td class="px-3 py-2 border-b">${it.nome}</td><td class="px-3 py-2 border-b text-right">${it.prezzo ? formatEuro(it.prezzo) : (it.tel || '')}</td></tr>`).join('')}</tbody>`;
+    }
+
+    async function confirmCsvImport() {
+      if (!guardWrite() || !pendingCsvImport) return;
+      const { type, items } = pendingCsvImport;
+      if (type === 'clients') {
+        db.clients = [...items, ...db.clients];
+        for (const c of items) await persistDoc('clients', c.id, c);
+        renderClients();
+      } else {
+        db.catalog = [...items, ...db.catalog];
+        for (const k of items) await persistDoc('catalog', k.id, k);
+        renderCatalog();
+      }
+      closeCsvImportModal();
+      showToast(`Importate ${items.length} righe`, 'success');
     }
 
     function closeCsvImportModal() {
@@ -2084,142 +1631,26 @@
       document.getElementById('csv-import-modal').classList.add('hidden');
     }
 
-    function renderCsvPreviewTable() {
-      if (!pendingCsvImport) return;
-      const skipDup = document.getElementById('csv-skip-duplicates').checked;
-      const { type, items } = pendingCsvImport;
-
-      const annotated = items.map(item => ({
-        item,
-        duplicate: type === 'clients' ? isDuplicateClient(item) : isDuplicateCatalog(item)
-      }));
-
-      const dupCount = annotated.filter(x => x.duplicate).length;
-      const toImportCount = skipDup ? annotated.filter(x => !x.duplicate).length : annotated.length;
-
-      document.getElementById('csv-import-summary').innerHTML = `
-        <div>Righe rilevate: <strong>${items.length}</strong> • Duplicati: <strong class="text-amber-700">${dupCount}</strong></div>
-        <div>Da importare: <strong class="text-emerald-700">${toImportCount}</strong></div>
-      `;
-
-      const table = document.getElementById('csv-import-table');
-      if (type === 'clients') {
-        table.innerHTML = `
-          <thead class="bg-slate-100 text-slate-700">
-            <tr>
-              <th class="px-3 py-2 text-left">Stato</th>
-              <th class="px-3 py-2 text-left">Codice</th>
-              <th class="px-3 py-2 text-left">Ragione Sociale / Studio</th>
-              <th class="px-3 py-2 text-left">P.IVA / CF</th>
-              <th class="px-3 py-2 text-left">Indirizzo / Città</th>
-              <th class="px-3 py-2 text-left">Telefono / Email</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            ${annotated.map(({ item, duplicate }) => {
-              const skipped = duplicate && skipDup;
-              return `
-                <tr class="${skipped ? 'bg-amber-50/60 text-slate-400' : ''}">
-                  <td class="px-3 py-2 font-bold">${skipped ? 'Duplicato (saltato)' : duplicate ? 'Duplicato (aggiungi)' : 'Nuovo'}</td>
-                  <td class="px-3 py-2 font-mono">${item.codice || '-'}</td>
-                  <td class="px-3 py-2 font-semibold">${item.nome}</td>
-                  <td class="px-3 py-2 font-mono">${item.piva || '-'}</td>
-                  <td class="px-3 py-2">${[item.indirizzo, item.cap, item.citta].filter(Boolean).join(' ') || '-'}</td>
-                  <td class="px-3 py-2">${[item.tel, item.email].filter(Boolean).join(' • ') || '-'}</td>
-                </tr>
-              `;
-            }).join('')}
-          </tbody>
-        `;
-      } else {
-        table.innerHTML = `
-          <thead class="bg-slate-100 text-slate-700">
-            <tr>
-              <th class="px-3 py-2 text-left">Stato</th>
-              <th class="px-3 py-2 text-left">Codice</th>
-              <th class="px-3 py-2 text-left">Descrizione</th>
-              <th class="px-3 py-2 text-left">U.M.</th>
-              <th class="px-3 py-2 text-right">Prezzo Vendita</th>
-              <th class="px-3 py-2 text-right">Giacenza</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            ${annotated.map(({ item, duplicate }) => {
-              const skipped = duplicate && skipDup;
-              return `
-                <tr class="${skipped ? 'bg-amber-50/60 text-slate-400' : ''}">
-                  <td class="px-3 py-2 font-bold">${skipped ? 'Duplicato (saltato)' : duplicate ? 'Duplicato (aggiungi)' : 'Nuovo'}</td>
-                  <td class="px-3 py-2 font-mono">${item.codice || '-'}</td>
-                  <td class="px-3 py-2 font-semibold">${item.nome}</td>
-                  <td class="px-3 py-2">${item.unita || '-'}</td>
-                  <td class="px-3 py-2 text-right font-bold">${formatEuro(item.prezzo)}</td>
-                  <td class="px-3 py-2 text-right font-mono">${item.giacenza ?? '-'}</td>
-                </tr>
-              `;
-            }).join('')}
-          </tbody>
-        `;
-      }
-    }
-
-    async function confirmCsvImport() {
-      if (!guardWrite() || !pendingCsvImport) return;
-      const skipDup = document.getElementById('csv-skip-duplicates').checked;
-      const { type, items } = pendingCsvImport;
-
-      const toSave = items.filter(item => {
-        if (!skipDup) return true;
-        return type === 'clients' ? !isDuplicateClient(item) : !isDuplicateCatalog(item);
-      });
-
-      if (!toSave.length) {
-        closeCsvImportModal();
-        return showToast('Nessuna nuova riga da importare.', 'info');
-      }
-
-      if (type === 'clients') {
-        db.clients = [...toSave, ...(db.clients || [])];
-        for (const c of toSave) {
-          await persistDoc('clients', c.id, c);
-        }
-        renderClients();
-        showToast(`Importati ${toSave.length} clienti da Danea.`, 'success');
-      } else {
-        db.catalog = [...toSave, ...(db.catalog || [])];
-        for (const k of toSave) {
-          await persistDoc('catalog', k.id, k);
-        }
-        renderCatalog();
-        showToast(`Importati ${toSave.length} articoli in magazzino.`, 'success');
-      }
-      closeCsvImportModal();
-    }
-
     async function initFirebaseIfConfigured() {
-      if (!MANUAL_FIREBASE_CONFIG || typeof MANUAL_FIREBASE_CONFIG !== 'object') {
-        firebaseEnabled = false;
-        return;
-      }
       try {
         const [{ initializeApp }, authMod, dbMod] = await Promise.all([
           import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
           import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
           import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
         ]);
-
         const app = initializeApp(MANUAL_FIREBASE_CONFIG);
         firebaseAuth = authMod.getAuth(app);
         firebaseDb = dbMod.getFirestore(app);
         firebaseFns = { ...authMod, ...dbMod };
         firebaseEnabled = true;
-
-        document.getElementById('auth-mode-hint').textContent =
-          'Firebase Cloud attivo: autenticazione e sincronizzazione in tempo reale abilitate.';
+        document.getElementById('auth-mode-hint').textContent = 'Firebase Cloud attivo: autenticazione e sincronizzazione in tempo reale abilitate.';
 
         authMod.onAuthStateChanged(firebaseAuth, user => {
           if (isDemoMode) return;
           if (user) {
-            const tech = document.getElementById('auth-technician').value || TECHNICIANS[0];
+            const savedTech = localStorage.getItem(TECH_PREF_KEY);
+            const tech = savedTech || document.getElementById('auth-technician').value || TECHNICIANS[0];
+            document.getElementById('auth-technician').value = tech;
             currentUser = { email: user.email, tech, uid: user.uid };
             db = loadLocalData();
             startFirestoreListeners();
@@ -2230,7 +1661,7 @@
           }
         });
       } catch (err) {
-        console.warn('Firebase non inizializzato, resta modalità locale:', err);
+        console.warn('Firebase non inizializzato:', err);
         firebaseEnabled = false;
       }
     }
