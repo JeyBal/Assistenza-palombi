@@ -888,6 +888,7 @@
         'auth/invalid-email': 'Formato email non valido.',
         'auth/email-already-in-use': 'Questa email è già registrata. Prova ad accedere.',
         'auth/weak-password': 'Password troppo debole: usa almeno 6 caratteri.',
+        'auth/operation-not-allowed': 'Accesso Email/Password non abilitato nella console Firebase.',
         'auth/network-request-failed': 'Errore di rete durante l’autenticazione. Controlla la connessione.'
       };
       const base = map[code] || err?.message || 'Errore di autenticazione.';
@@ -919,7 +920,11 @@
 
       try {
         const { setPersistence, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword } = firebaseFns;
-        setPersistence(firebaseAuth, browserLocalPersistence).catch(() => {});
+        try {
+          await setPersistence(firebaseAuth, browserLocalPersistence);
+        } catch (persistErr) {
+          console.warn('setPersistence non applicata:', persistErr);
+        }
         const cred = authMode === 'login'
           ? await signInWithEmailAndPassword(firebaseAuth, email, password)
           : await createUserWithEmailAndPassword(firebaseAuth, email, password);
@@ -1863,30 +1868,63 @@
     function loadImageForPdf(src) {
       return new Promise(resolve => {
         if (!src || typeof src !== 'string') return resolve(null);
+        let objectUrl = null;
+        let resolvedSrc = src;
+
+        if (src.startsWith('data:image/svg+xml')) {
+          try {
+            const commaIdx = src.indexOf(',');
+            const meta = commaIdx >= 0 ? src.slice(0, commaIdx) : '';
+            const rawData = commaIdx >= 0 ? src.slice(commaIdx + 1) : '';
+            const svgText = meta.includes(';base64')
+              ? atob(rawData)
+              : decodeURIComponent(rawData);
+            const svgBlob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+            objectUrl = URL.createObjectURL(svgBlob);
+            resolvedSrc = objectUrl;
+          } catch (_) {
+            return resolve(null);
+          }
+        }
+
+        const cleanup = () => {
+          if (objectUrl) {
+            try { URL.revokeObjectURL(objectUrl); } catch (_) {}
+            objectUrl = null;
+          }
+        };
+
         const img = new Image();
         img.crossOrigin = 'anonymous';
         img.onload = () => {
           try {
             const canvas = document.createElement('canvas');
             const maxDim = 900;
-            const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
-            canvas.width = Math.max(1, Math.round((img.width || 1) * scale));
-            canvas.height = Math.max(1, Math.round((img.height || 1) * scale));
+            const natW = img.naturalWidth || img.width || 400;
+            const natH = img.naturalHeight || img.height || 200;
+            const scale = Math.min(1, maxDim / Math.max(natW, natH));
+            canvas.width = Math.max(1, Math.round(natW * scale));
+            canvas.height = Math.max(1, Math.round(natH * scale));
             const ctx = canvas.getContext('2d');
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            cleanup();
             resolve({
               dataUrl: canvas.toDataURL('image/jpeg', 0.78),
               width: canvas.width,
               height: canvas.height
             });
           } catch (_) {
+            cleanup();
             resolve(null);
           }
         };
-        img.onerror = () => resolve(null);
-        img.src = src;
+        img.onerror = () => {
+          cleanup();
+          resolve(null);
+        };
+        img.src = resolvedSrc;
       });
     }
 
