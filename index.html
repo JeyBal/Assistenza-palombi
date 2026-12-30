@@ -175,6 +175,10 @@
           class="nav-tab px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 whitespace-nowrap transition">
           Clienti &amp; Storico
         </button>
+        <button type="button" data-tab="manuals" onclick="switchTab('manuals')"
+          class="nav-tab px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 whitespace-nowrap transition">
+          Manuali
+        </button>
         <button type="button" data-tab="settings" onclick="switchTab('settings')"
           class="nav-tab px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 whitespace-nowrap transition">
           Listino &amp; Impostazioni
@@ -263,6 +267,21 @@
         </div>
 
         <div id="clients-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- Tab Manuali -->
+      <section id="tab-manuals" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <h2 class="font-bold text-slate-900">Aggiungi manuale (link Google Drive)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input id="manual-brand" type="text" placeholder="Marca (es. MELAG)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white" />
+            <input id="manual-model" type="text" placeholder="Modello / titolo" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white" />
+            <input id="manual-url" type="url" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white" />
+          </div>
+          <button type="button" onclick="addManual()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">Salva manuale</button>
+        </div>
+        <input id="manual-search" type="search" placeholder="Cerca per marca o modello..." oninput="renderManuals()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white" />
+        <div id="manuals-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
       <!-- Tab Impostazioni & Listino -->
@@ -539,6 +558,9 @@
           <button type="button" id="detail-edit-btn" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition">
             <i data-lucide="pencil" class="w-4 h-4"></i> Modifica
           </button>
+          <button type="button" id="detail-delete-btn" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="trash-2" class="w-4 h-4"></i> Elimina
+          </button>
           <button type="button" onclick="closeDetailModal()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">
             Chiudi
           </button>
@@ -719,7 +741,8 @@
           { id: 'k2', codice: 'FIL-BAT', nome: 'Filtro batteriologico sterile', unita: 'PZ', prezzo: 18.5, iva: 22, giacenza: 24 },
           { id: 'k3', codice: 'EV-24V', nome: 'Elettrovalvola 24V scarico', unita: 'PZ', prezzo: 42, iva: 22, giacenza: 4 }
         ],
-        reports: []
+        reports: [],
+        manuals: []
       };
     }
 
@@ -788,7 +811,8 @@
           settings: { ...createDefaultData().settings, ...(parsed.settings || {}) },
           clients: Array.isArray(parsed.clients) ? parsed.clients : createDefaultData().clients,
           catalog: Array.isArray(parsed.catalog) ? parsed.catalog : createDefaultData().catalog,
-          reports: Array.isArray(parsed.reports) ? parsed.reports : []
+          reports: Array.isArray(parsed.reports) ? parsed.reports : [],
+          manuals: Array.isArray(parsed.manuals) ? parsed.manuals : []
         };
       } catch (_) {
         return createDefaultData();
@@ -1057,6 +1081,20 @@
         });
         renderCatalog();
       }, () => {}));
+
+      firestoreUnsubs.push(onSnapshot(collection(firebaseDb, `${basePath}/manuals`), snap => {
+        applyCollectionChanges('manuals', snap, (action, id, data) => {
+          const idx = db.manuals.findIndex(x => x.id === id);
+          if (action === 'remove') {
+            if (idx >= 0) db.manuals.splice(idx, 1);
+          } else if (idx >= 0) {
+            db.manuals[idx] = { ...db.manuals[idx], ...data };
+          } else {
+            db.manuals.push(data);
+          }
+        });
+        renderManuals();
+      }, err => showToast(`Manuali non sincronizzati: ${err.code || err.message}`, 'error')));
 
       const settingsDoc = doc(firebaseDb, `${basePath}/settings/main`);
       firestoreUnsubs.push(onSnapshot(settingsDoc, snap => {
@@ -1492,6 +1530,9 @@
 
     async function deleteReport(id) {
       if (!guardWrite()) return;
+      const report = db.reports.find(x => x.id === id);
+      if (!report || !confirm(`Eliminare il rapportino ${report.numero || ''} di ${report.clienteNome}? L'operazione è definitiva.`)) return;
+      closeDetailModal();
       db.reports = db.reports.filter(x => x.id !== id);
       await removeDoc('reports', id);
       renderInterventi();
@@ -1499,7 +1540,7 @@
     }
 
     function switchTab(tab) {
-      ['dashboard', 'clients', 'settings'].forEach(name => document.getElementById(`tab-${name}`).classList.toggle('hidden', name !== tab));
+      ['dashboard', 'clients', 'manuals', 'settings'].forEach(name => document.getElementById(`tab-${name}`).classList.toggle('hidden', name !== tab));
       document.querySelectorAll('.nav-tab').forEach(btn => {
         const active = btn.dataset.tab === tab;
         btn.className = active
@@ -1507,11 +1548,12 @@
           : 'nav-tab px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 whitespace-nowrap transition';
       });
       if (tab === 'clients') renderClients();
+      if (tab === 'manuals') renderManuals();
       if (tab === 'settings') { fillSettingsForm(); renderCatalog(); }
       lucide.createIcons();
     }
 
-    function renderAll() { renderInterventi(); renderClients(); fillSettingsForm(); renderCatalog(); }
+    function renderAll() { renderInterventi(); renderClients(); renderManuals(); fillSettingsForm(); renderCatalog(); }
     function closeReportModal() { document.getElementById('report-modal').classList.add('hidden'); }
     function closeDetailModal() { document.getElementById('detail-modal').classList.add('hidden'); }
     function closePrintModal() { document.getElementById('print-modal').classList.add('hidden'); }
@@ -1643,6 +1685,7 @@
       document.getElementById('detail-cliente').textContent = r.clienteNome;
       const editBtn = document.getElementById('detail-edit-btn');
       editBtn.onclick = () => { closeDetailModal(); editReport(r.id); };
+      document.getElementById('detail-delete-btn').onclick = () => { deleteReport(r.id); };
       document.getElementById('detail-share-btn').onclick = () => { shareReportPdf(r.id); };
       document.getElementById('detail-pdf-btn').onclick = () => { closeDetailModal(); openPrintPreview(r.id); };
       const photosHtml = (r.foto && r.foto.length)
@@ -2351,6 +2394,42 @@
       e.target.value = '';
     }
 
+    function renderManuals() {
+      const q = document.getElementById('manual-search').value.toLowerCase().trim();
+      const items = (db.manuals || [])
+        .filter(m => `${m.marca} ${m.modello}`.toLowerCase().includes(q))
+        .sort((a, b) => `${a.marca} ${a.modello}`.localeCompare(`${b.marca} ${b.modello}`));
+      document.getElementById('manuals-list').innerHTML = items.length ? items.map(m => `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2">
+          <h3 class="font-bold text-slate-900 text-sm">${escapeHtml(m.modello)}</h3>
+          <p class="text-xs text-slate-500">${escapeHtml(m.marca)}</p>
+          <div class="flex items-center justify-between">
+            <a href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold">Apri manuale</a>
+            <button type="button" onclick="deleteManual('${escapeHtml(m.id)}')" class="text-xs text-red-600 font-bold">Elimina</button>
+          </div>
+        </div>
+      `).join('') : '<div class="col-span-full bg-white rounded-2xl p-6 text-xs text-slate-500 border border-slate-200">Nessun manuale trovato.</div>';
+    }
+
+    async function addManual() {
+      const fields = ['manual-brand', 'manual-model', 'manual-url'].map(id => document.getElementById(id));
+      const [marca, modello, url] = fields.map(el => el.value.trim());
+      if (!modello || !/^https:\/\//i.test(url)) return showToast('Inserisci il modello e un link che inizi con https://', 'warn');
+      const manual = { id: 'm-' + Date.now(), marca, modello, url };
+      db.manuals.push(manual);
+      await persistDoc('manuals', manual.id, manual);
+      fields.forEach(el => { el.value = ''; });
+      renderManuals();
+      showToast('Manuale salvato', 'success');
+    }
+
+    async function deleteManual(id) {
+      if (!confirm('Eliminare questo manuale dall\'elenco? Il file su Drive non viene toccato.')) return;
+      db.manuals = db.manuals.filter(x => x.id !== id);
+      await removeDoc('manuals', id);
+      renderManuals();
+    }
+
     let pendingCsvImport = null;
     function parseCsvText(rawText) {
       const clean = String(rawText || '').replace(/^\uFEFF/, '');
@@ -2508,6 +2587,7 @@
     }
 
     Object.assign(window, {
+      addManual, deleteManual, renderManuals,
       setAuthMode, handleAuthSubmit, handleLogout,
       switchTab, openNewReport, editReport, deleteReport, saveReport,
       closeReportModal, autofillClient, addEmptyRicambioRow, addRicambioFromListino,
