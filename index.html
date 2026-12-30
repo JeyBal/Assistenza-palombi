@@ -623,6 +623,7 @@
 
     const LOCAL_STORAGE_KEY = 'assistenza_palombi_real_v1';
     const TECH_PREF_KEY = 'assistenza_palombi_tech';
+    const EMAIL_PREF_KEY = 'assistenza_palombi_email';
     const APP_ID = 'assistenza-palombi-app';
     const TECHNICIANS = ['Jacopo Baleani', 'Stefano Palombi', 'Stefano Rosone'];
 
@@ -878,6 +879,7 @@
       const errEl = document.getElementById('auth-error');
       errEl.classList.add('hidden');
       localStorage.setItem(TECH_PREF_KEY, tech);
+      localStorage.setItem(EMAIL_PREF_KEY, email);
       isDemoMode = false;
 
       if (!firebaseEnabled || !firebaseAuth) {
@@ -889,12 +891,15 @@
       }
 
       try {
-        const { signInWithEmailAndPassword, createUserWithEmailAndPassword } = firebaseFns;
+        const { setPersistence, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword } = firebaseFns;
+        await setPersistence(firebaseAuth, browserLocalPersistence);
         const cred = authMode === 'login'
           ? await signInWithEmailAndPassword(firebaseAuth, email, password)
           : await createUserWithEmailAndPassword(firebaseAuth, email, password);
 
-        currentUser = { email: cred.user.email, tech, uid: cred.user.uid };
+        const resolvedEmail = cred.user.email || email;
+        localStorage.setItem(EMAIL_PREF_KEY, resolvedEmail);
+        currentUser = { email: resolvedEmail, tech, uid: cred.user.uid };
         db = loadLocalData();
         startFirestoreListeners();
         showApp();
@@ -911,6 +916,8 @@
       }
       currentUser = null;
       isDemoMode = false;
+      const savedEmail = localStorage.getItem(EMAIL_PREF_KEY);
+      if (savedEmail) document.getElementById('auth-email').value = savedEmail;
       showAuthScreen();
     }
 
@@ -1770,20 +1777,35 @@
         firebaseDb = dbMod.getFirestore(app);
         firebaseFns = { ...authMod, ...dbMod };
         firebaseEnabled = true;
-        document.getElementById('auth-mode-hint').textContent = 'Firebase Cloud attivo: autenticazione e sincronizzazione in tempo reale abilitate.';
+        document.getElementById('auth-mode-hint').textContent = 'Firebase Cloud attivo: autenticazione persistente e sincronizzazione in tempo reale abilitate.';
+
+        await authMod.setPersistence(firebaseAuth, authMod.browserLocalPersistence);
 
         authMod.onAuthStateChanged(firebaseAuth, user => {
           if (isDemoMode) return;
           if (user) {
             const savedTech = localStorage.getItem(TECH_PREF_KEY);
-            const tech = savedTech || document.getElementById('auth-technician').value || TECHNICIANS[0];
+            const tech = TECHNICIANS.includes(savedTech)
+              ? savedTech
+              : (document.getElementById('auth-technician').value || TECHNICIANS[0]);
+            const resolvedEmail = user.email || localStorage.getItem(EMAIL_PREF_KEY) || '';
+            if (resolvedEmail) {
+              localStorage.setItem(EMAIL_PREF_KEY, resolvedEmail);
+              document.getElementById('auth-email').value = resolvedEmail;
+            }
             document.getElementById('auth-technician').value = tech;
-            currentUser = { email: user.email, tech, uid: user.uid };
+            currentUser = { email: resolvedEmail, tech, uid: user.uid };
             db = loadLocalData();
             startFirestoreListeners();
             showApp();
           } else {
             currentUser = null;
+            const savedEmail = localStorage.getItem(EMAIL_PREF_KEY);
+            const savedTech = localStorage.getItem(TECH_PREF_KEY);
+            if (savedEmail) document.getElementById('auth-email').value = savedEmail;
+            if (savedTech && TECHNICIANS.includes(savedTech)) {
+              document.getElementById('auth-technician').value = savedTech;
+            }
             showAuthScreen();
           }
         });
